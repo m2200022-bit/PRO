@@ -1,0 +1,3057 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>شركة دروب للخدمات السياحية | نظام إدارة الصندوق</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Tajawal',Tahoma,Arial,sans-serif;background:#eef2f7;min-height:100vh;direction:rtl;font-size:14px;line-height:1.6}
+input,select,button,textarea{font-family:'Tajawal',Tahoma,Arial,sans-serif!important}
+
+/* ===== LOGIN ===== */
+#login-screen{position:fixed;inset:0;background:linear-gradient(135deg,#0f2d5e,#1e56a0);display:flex;align-items:center;justify-content:center;z-index:9999}
+.login-box{background:#fff;border-radius:20px;padding:40px 36px;width:380px;max-width:95vw;box-shadow:0 20px 60px #0005;text-align:center}
+.login-logo{font-size:48px;margin-bottom:10px}
+.login-title{font-size:22px;font-weight:800;color:#0f2d5e;margin-bottom:4px}
+.login-sub{font-size:13px;color:#888;margin-bottom:28px}
+.login-input{width:100%;border:1.5px solid #d1d9e6;border-radius:10px;padding:11px 14px;font-size:14px;outline:none;font-family:inherit;margin-bottom:12px;transition:.2s}
+.login-input:focus{border-color:#1e56a0;box-shadow:0 0 0 3px #1e56a020}
+.login-btn{width:100%;background:#0f2d5e;color:#fff;border:none;border-radius:10px;padding:12px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;transition:.2s;margin-top:4px}
+.login-btn:hover{background:#1a3a6e}
+.login-err{color:#c0392b;font-size:13px;margin-top:8px;display:none}
+
+/* ===== HEADER ===== */
+.header{background:linear-gradient(135deg,#0a1f3d 0%,#0f2d5e 50%,#1e56a0 100%);color:#fff;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 3px 12px #0004;flex-wrap:wrap;gap:10px}
+.header-left{display:flex;align-items:center;gap:12px}
+.header-logo-area{display:flex;align-items:center;gap:10px}
+.logo-placeholder{width:52px;height:52px;background:rgba(255,255,255,.2);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:28px;cursor:pointer;border:2px dashed rgba(255,255,255,.4);position:relative;overflow:hidden;transition:.2s}
+.logo-placeholder:hover{background:rgba(255,255,255,.3)}
+.logo-placeholder img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:10px}
+.logo-upload-inp{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.header h1{font-size:18px;font-weight:800}
+.header p{font-size:11px;opacity:.7;margin-top:2px}
+.header-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.user-badge{background:rgba(255,255,255,.15);border-radius:8px;padding:6px 12px;font-size:12px;display:flex;align-items:center;gap:6px}
+.btn-hdr{background:rgba(255,255,255,.15);color:#fff;border:1.5px solid rgba(255,255,255,.35);border-radius:9px;padding:8px 14px;font-weight:600;font-size:12px;cursor:pointer;font-family:inherit;transition:.2s;display:flex;align-items:center;gap:5px}
+.btn-hdr:hover{background:rgba(255,255,255,.28)}
+.btn-hdr-main{background:#fff;color:#0f2d5e;border:none;border-radius:9px;padding:9px 16px;font-weight:700;font-size:13px;cursor:pointer;font-family:inherit;transition:.2s;display:flex;align-items:center;gap:5px}
+.btn-hdr-main:hover{background:#e8f0fb}
+
+/* ===== TABS / PROGRAMS ===== */
+.prog-bar{background:#fff;padding:0 24px;display:flex;align-items:center;gap:0;border-bottom:2px solid #e8eef5;overflow-x:auto;flex-shrink:0;box-shadow:0 2px 6px #0001}
+.prog-tab{padding:12px 20px;border:none;background:none;cursor:pointer;font-family:inherit;font-size:13px;font-weight:600;color:#666;border-bottom:3px solid transparent;white-space:nowrap;transition:.2s;display:flex;align-items:center;gap:6px}
+.prog-tab:hover{color:#1e56a0;background:#f5f8ff}
+.prog-tab.active{color:#0f2d5e;border-bottom-color:#0f2d5e;background:#f0f5ff}
+.prog-tab-add{padding:10px 14px;border:1.5px dashed #c0ccdf;border-radius:8px;background:none;cursor:pointer;font-family:inherit;font-size:12px;color:#888;margin-right:8px;transition:.2s;white-space:nowrap;display:flex;align-items:center;gap:5px}
+.prog-tab-add:hover{border-color:#1e56a0;color:#1e56a0;background:#f0f7ff}
+.prog-name-badge{background:#e8f0fb;color:#0f2d5e;border-radius:5px;padding:1px 7px;font-size:11px}
+
+/* ===== STATS ===== */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:18px 24px 0}
+.stat-card{background:#fff;border-radius:16px;padding:18px 20px;box-shadow:0 3px 14px #0002;border-right:5px solid;transition:.2s}.stat-card:hover{transform:translateY(-2px);box-shadow:0 6px 20px #0003}
+.stat-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px}
+.stat-icon{font-size:24px}
+.stat-num{font-size:26px;font-weight:800;direction:ltr;text-align:left}
+.stat-label{font-size:12px;color:#666;margin-top:3px}
+.stat-sub{font-size:11px;color:#aaa;margin-top:2px}
+
+/* ===== TOTALS BAR ===== */
+.totals-bar{margin:14px 24px 0;background:#fff;border-radius:14px;padding:14px 18px;box-shadow:0 2px 8px #0001;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.total-item{display:flex;align-items:center;gap:10px}
+.total-icon{width:38px;height:38px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:18px}
+.total-lbl{font-size:11px;color:#888}
+.total-val{font-size:15px;font-weight:800;direction:ltr}
+.divider{width:1px;height:38px;background:#e5e7eb}
+
+/* ===== CONTROLS ===== */
+.controls{padding:14px 24px 0;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.search-box{position:relative;flex:1;min-width:200px}
+.search-box input{width:100%;border:1.5px solid #d1d9e6;border-radius:10px;padding:9px 36px 9px 12px;font-size:13px;outline:none;background:#fff;font-family:inherit;transition:.2s}
+.search-box input:focus{border-color:#1e56a0;box-shadow:0 0 0 3px #1e56a020}
+.search-icon{position:absolute;right:11px;top:50%;transform:translateY(-50%);color:#aaa;font-size:14px}
+.filter-group{display:flex;gap:5px;flex-wrap:wrap}
+.fbtn{padding:7px 13px;border-radius:8px;border:none;background:#e5eaf3;color:#444;cursor:pointer;font-size:12px;font-family:inherit;transition:.2s;font-weight:500}
+.fbtn:hover{background:#d0d9ec}
+.fbtn.active{background:#0f2d5e;color:#fff;font-weight:700}
+.date-filter{display:flex;gap:6px;align-items:center}
+.date-filter label{font-size:12px;color:#666;white-space:nowrap}
+.date-filter input{border:1.5px solid #d1d9e6;border-radius:8px;padding:7px 9px;font-size:12px;outline:none;font-family:inherit;background:#fff}
+.prog-filter{border:1.5px solid #d1d9e6;border-radius:8px;padding:7px 11px;font-size:12px;outline:none;font-family:inherit;background:#fff;cursor:pointer}
+
+/* ===== CHARTS ===== */
+.chart-section{margin:14px 24px 0;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.chart-box{background:#fff;border-radius:14px;padding:18px;box-shadow:0 2px 8px #0001}
+.chart-title{font-weight:700;color:#0f2d5e;font-size:13px;margin-bottom:14px;display:flex;align-items:center;gap:6px}
+.bar-row{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.bar-label{width:100px;font-size:11px;color:#555;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar-track{flex:1;background:#f0f4f8;border-radius:99px;height:18px;overflow:hidden}
+.bar-fill{height:100%;border-radius:99px;transition:width .5s;display:flex;align-items:center;justify-content:flex-end}
+.bar-val{font-size:10px;font-weight:700;color:#fff;padding-left:6px}
+.donut-wrap{display:flex;align-items:center;justify-content:center;gap:20px;flex-direction:column}
+.donut-legend{display:flex;flex-direction:column;gap:7px;width:100%}
+.legend-item{display:flex;align-items:center;justify-content:space-between;font-size:12px}
+.legend-dot{width:11px;height:11px;border-radius:50%;display:inline-block;margin-left:5px}
+
+/* ===== TABLE ===== */
+.table-section{margin:14px 24px 0;background:#fff;border-radius:14px;box-shadow:0 2px 10px #0001;overflow:hidden}
+.table-header{padding:14px 18px;display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #f0f4f8;flex-wrap:wrap;gap:8px}
+.table-title{font-weight:700;color:#0f2d5e;font-size:14px}
+.table-count{font-size:12px;color:#888;background:#f0f4f8;padding:3px 9px;border-radius:6px}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+thead tr{background:#f8fafc;border-bottom:2px solid #e8eef5}
+th{padding:11px 12px;text-align:right;font-weight:700;color:#1a2a45;white-space:nowrap;font-size:12px}
+tbody tr{border-bottom:1px solid #f0f4f8;transition:background .15s}
+tbody tr:hover{background:#fafbff}
+td{padding:10px 12px;color:#333;vertical-align:middle}
+.no-data{text-align:center;padding:50px;color:#bbb;font-size:14px}
+tfoot tr{background:#f4f7fc;border-top:2px solid #e0e7ef}
+tfoot td{padding:11px 12px;font-weight:700;color:#0f2d5e;font-size:13px}
+
+.badge{border-radius:6px;padding:2px 9px;font-size:11px;font-weight:600;white-space:nowrap;display:inline-block}
+.badge-in{background:#d5f5e3;color:#0a7c4e}
+.badge-out{background:#fde8e8;color:#c0392b}
+.badge-type{background:#e8f0fb;color:#1d4ed8}
+.badge-prog{background:#f3e8ff;color:#6d28d9}
+.amount-in{color:#0a7c4e;font-weight:700;font-size:13px}
+.amount-out{color:#c0392b;font-weight:700;font-size:13px}
+
+.btn-edit{background:#e8f0fb;color:#1d4ed8;border:none;border-radius:6px;padding:4px 10px;cursor:pointer;font-size:11px;font-weight:600;font-family:inherit;transition:.2s}
+.btn-edit:hover{background:#d0e0f7}
+.btn-del{background:#fde8e8;color:#c0392b;border:none;border-radius:6px;padding:4px 10px;cursor:pointer;font-size:11px;font-weight:600;font-family:inherit;transition:.2s;margin-right:4px}
+.btn-del:hover{background:#f9c9c9}
+.btn-inv{background:#e8f0fb;color:#1d4ed8;border:none;border-radius:6px;padding:4px 9px;cursor:pointer;font-size:11px;font-weight:600;font-family:inherit;transition:.2s}
+.btn-inv:hover{background:#d0e0f7}
+.inv-dot{width:6px;height:6px;background:#1d4ed8;border-radius:50%;display:inline-block;margin-left:3px;vertical-align:middle}
+
+/* ===== PAGINATION ===== */
+.pagination{padding:12px 18px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid #f0f4f8}
+.page-info{font-size:12px;color:#888}
+.page-btns{display:flex;gap:5px}
+.pbtn{width:30px;height:30px;border-radius:6px;border:1.5px solid #e5e7eb;background:#fff;cursor:pointer;font-size:12px;font-weight:600;font-family:inherit;display:flex;align-items:center;justify-content:center;transition:.2s}
+.pbtn:hover{background:#f0f4f8}
+.pbtn.active{background:#0f2d5e;color:#fff;border-color:#0f2d5e}
+.pbtn:disabled{opacity:.4;cursor:not-allowed}
+
+/* ===== MODALS ===== */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:100;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .2s}
+.overlay.open{opacity:1;pointer-events:all}
+.modal{background:#fff;border-radius:18px;padding:26px;width:520px;max-width:95vw;max-height:92vh;overflow-y:auto;box-shadow:0 12px 48px #0005;transform:translateY(20px);transition:transform .2s}
+.overlay.open .modal{transform:translateY(0)}
+.modal-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.modal-title{font-weight:800;font-size:16px;color:#0f2d5e}
+.modal-close{background:none;border:none;font-size:20px;cursor:pointer;color:#999;line-height:1;transition:.2s}
+.modal-close:hover{color:#333}
+
+.form-group{margin-bottom:13px}
+.form-label{display:block;font-size:12px;color:#555;margin-bottom:4px;font-weight:600}
+.form-input,.form-select{width:100%;border:1.5px solid #d1d9e6;border-radius:9px;padding:9px 12px;font-size:13px;outline:none;font-family:inherit;transition:.2s}
+.form-input:focus,.form-select:focus{border-color:#1e56a0;box-shadow:0 0 0 3px #1e56a020}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.form-row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:11px}
+.type-toggle{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.type-btn{padding:10px;border-radius:9px;border:2px solid #e5e7eb;background:#fff;cursor:pointer;font-size:13px;font-weight:600;font-family:inherit;transition:.2s;text-align:center}
+.type-btn.active-in{border-color:#0a7c4e;background:#d5f5e3;color:#0a7c4e}
+.type-btn.active-out{border-color:#c0392b;background:#fde8e8;color:#c0392b}
+.form-actions{display:flex;gap:9px;margin-top:18px}
+.btn-submit{flex:1;background:#0f2d5e;color:#fff;border:none;border-radius:9px;padding:11px;font-weight:700;font-size:14px;cursor:pointer;font-family:inherit;transition:.2s}
+.btn-submit:hover{background:#1a3a6e}
+.btn-cancel{flex:1;background:#f0f4f8;color:#555;border:none;border-radius:9px;padding:11px;font-weight:600;font-size:14px;cursor:pointer;font-family:inherit;transition:.2s}
+.btn-cancel:hover{background:#e0e6ee}
+.btn-danger{background:#c0392b;color:#fff;border:none;border-radius:9px;padding:11px;font-weight:700;font-size:14px;cursor:pointer;font-family:inherit;transition:.2s;flex:1}
+.btn-danger:hover{background:#a93226}
+
+/* Confirm */
+.confirm-modal{text-align:center;max-width:340px}
+.confirm-icon{font-size:40px;margin-bottom:12px}
+.confirm-msg{color:#555;font-size:13px;margin-bottom:20px;line-height:1.6}
+
+/* Attach */
+.attach-zone{border:2px dashed #d1d9e6;border-radius:10px;padding:16px;text-align:center;cursor:pointer;transition:.2s;background:#fafbff;position:relative}
+.attach-zone:hover,.attach-zone.drag{border-color:#1e56a0;background:#f0f7ff}
+.attach-zone input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.attach-icon{font-size:24px;margin-bottom:5px}
+.attach-text{font-size:12px;color:#666}
+.attach-hint{font-size:10px;color:#aaa;margin-top:2px}
+.attach-preview{display:flex;align-items:center;gap:9px;background:#f0f7ff;border:1.5px solid #c7d9f5;border-radius:9px;padding:9px 12px}
+.attach-preview-info{flex:1;min-width:0}
+.attach-preview-name{font-size:12px;font-weight:600;color:#0f2d5e;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.attach-preview-size{font-size:10px;color:#888;margin-top:2px}
+.attach-remove{background:#fde8e8;color:#c0392b;border:none;border-radius:6px;padding:4px 9px;cursor:pointer;font-size:11px;font-family:inherit;font-weight:600}
+.attach-preview-icon{width:44px;height:44px;background:#e8f0fb;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+
+/* Invoice viewer */
+.inv-modal{width:680px}
+.inv-viewer{background:#f4f7fb;border-radius:10px;min-height:360px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.inv-viewer img{max-width:100%;max-height:560px;object-fit:contain;border-radius:8px}
+.inv-viewer iframe{width:100%;height:520px;border:none;border-radius:8px}
+.inv-meta{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px;padding:11px 13px;background:#f8fafc;border-radius:8px}
+.inv-meta-item{font-size:12px;color:#555}
+.inv-meta-item strong{color:#0f2d5e}
+
+/* Print modal */
+.print-modal{width:540px}
+.print-option{display:flex;align-items:center;gap:9px;padding:11px 13px;border:1.5px solid #e5e7eb;border-radius:9px;cursor:pointer;margin-bottom:7px;transition:.2s}
+.print-option:hover{border-color:#1e56a0;background:#f0f7ff}
+.print-option.selected{border-color:#1e56a0;background:#e8f0fb}
+.print-option input{accent-color:#1e56a0}
+
+/* Programs manage modal */
+.prog-manage-modal{width:480px}
+.prog-item{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border:1.5px solid #e5e7eb;border-radius:9px;margin-bottom:7px;transition:.2s}
+.prog-item:hover{background:#f8f9fb}
+.prog-item-name{font-weight:600;color:#0f2d5e;font-size:14px;display:flex;align-items:center;gap:8px}
+.prog-del-btn{background:#fde8e8;color:#c0392b;border:none;border-radius:6px;padding:4px 10px;cursor:pointer;font-size:11px;font-family:inherit;font-weight:600}
+
+/* Report modal */
+.report-modal{width:720px}
+.report-prog-card{background:#f8fafc;border-radius:12px;border:1.5px solid #e0e7ef;padding:16px;margin-bottom:12px}
+.report-prog-title{font-weight:800;font-size:15px;color:#0f2d5e;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.report-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:10px}
+.report-stat{background:#fff;border-radius:9px;padding:11px 14px;text-align:center;box-shadow:0 1px 4px #0001}
+.report-stat-val{font-size:18px;font-weight:800;direction:ltr}
+.report-stat-lbl{font-size:11px;color:#888;margin-top:3px}
+
+/* Receipt modal */
+.receipt-modal{width:500px}
+.receipt-doc{background:#fff;border:2px solid #e0e7ef;border-radius:12px;padding:24px;font-size:13px}
+.receipt-header{text-align:center;margin-bottom:16px;border-bottom:2px solid #0f2d5e;padding-bottom:14px}
+.receipt-logo{width:70px;height:70px;object-fit:contain;margin-bottom:6px}
+.receipt-org{font-size:16px;font-weight:800;color:#0f2d5e}
+.receipt-doc-title{font-size:18px;font-weight:800;color:#0f2d5e;margin:10px 0 4px}
+.receipt-doc-num{font-size:12px;color:#888}
+.receipt-body{margin:14px 0}
+.receipt-line{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid #f0f4f8}
+.receipt-line:last-child{border-bottom:none}
+.receipt-line-lbl{color:#555;font-size:12px}
+.receipt-line-val{font-weight:700;color:#0f2d5e;font-size:13px}
+.receipt-amount-big{background:linear-gradient(135deg,#0f2d5e,#1e56a0);color:#fff;border-radius:10px;padding:12px 18px;text-align:center;margin:14px 0;font-size:20px;font-weight:800}
+.receipt-sign-area{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px;padding-top:14px;border-top:2px solid #e0e7ef}
+.receipt-sign-box{text-align:center}
+.receipt-sign-line{border-top:1.5px solid #999;margin-bottom:5px;height:30px}
+.receipt-sign-lbl{font-size:11px;color:#666}
+.receipt-seal{background:#fef3c7;border:2px solid #f59e0b;border-radius:50%;width:70px;height:70px;display:flex;align-items:center;justify-content:center;margin:10px auto 0;font-size:10px;font-weight:700;color:#92400e;text-align:center}
+
+/* Reward acknowledgment modal */
+.reward-modal{width:500px}
+
+/* Admin settings */
+.admin-modal{width:540px}
+.user-item{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border:1.5px solid #e5e7eb;border-radius:9px;margin-bottom:7px}
+.user-item-info{display:flex;align-items:center;gap:10px}
+.user-avatar{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;color:#fff}
+.role-badge{background:#e8f0fb;color:#1d4ed8;border-radius:5px;padding:2px 8px;font-size:11px;font-weight:600}
+
+/* Responsive */
+@media(max-width:700px){
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .chart-section{grid-template-columns:1fr}
+  .header{flex-direction:column;gap:10px}
+  .controls{flex-direction:column}
+  .form-row,.form-row3{grid-template-columns:1fr}
+  .totals-bar{gap:10px}
+  .divider{display:none}
+  .report-row{grid-template-columns:1fr}
+}
+@media print{
+  .header,.controls,.chart-section,.totals-bar,.header-btns,.btn-edit,.btn-del,.pagination,.prog-bar{display:none!important}
+  .table-section{margin:0;box-shadow:none;border-radius:0}
+  body{background:#fff}
+}
+
+/* ID tag */
+.id-tag{background:#f1f5ff;color:#3b5bdb;border-radius:5px;padding:2px 7px;font-size:11px;font-weight:700;font-family:monospace}
+/* ===== SIDEBAR LAYOUT (Hajj-portal style) ===== */
+.app-shell{display:none;min-height:100vh}
+.app-shell.show{display:flex}
+.sidebar{width:240px;flex-shrink:0;background:linear-gradient(180deg,#0a1f3d 0%,#0f2d5e 100%);color:#fff;display:flex;flex-direction:column;position:sticky;top:0;height:100vh;overflow-y:auto;z-index:50}
+.sidebar-logo{padding:18px 16px;text-align:center;border-bottom:1px solid rgba(255,255,255,.12)}
+.sidebar-logo img{width:54px;height:54px;object-fit:contain;margin-bottom:6px;border-radius:8px;background:#fff;padding:4px}
+.sidebar-logo-emoji{font-size:38px;margin-bottom:4px}
+.sidebar-org{font-size:13px;font-weight:800;line-height:1.4}
+.sidebar-sub{font-size:10px;opacity:.6;margin-top:2px}
+.sidebar-nav{flex:1;padding:10px 0}
+.nav-item{display:flex;align-items:center;gap:10px;padding:11px 18px;color:rgba(255,255,255,.78);cursor:pointer;font-size:13px;font-weight:600;transition:.18s;border-right:3px solid transparent;position:relative}
+.nav-item:hover{background:rgba(255,255,255,.08);color:#fff}
+.nav-item.active{background:rgba(255,255,255,.13);color:#fff;border-right-color:#4f9cf9}
+.nav-icon{font-size:16px;width:20px;text-align:center}
+.nav-badge{margin-right:auto;background:#e74c3c;color:#fff;border-radius:20px;min-width:18px;height:18px;font-size:10px;display:flex;align-items:center;justify-content:center;padding:0 5px;font-weight:800}
+.nav-section-lbl{font-size:10px;color:rgba(255,255,255,.4);padding:14px 18px 4px;font-weight:700;letter-spacing:.5px}
+.sidebar-footer{padding:12px 16px;border-top:1px solid rgba(255,255,255,.12);font-size:11px}
+.sidebar-user{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.sidebar-avatar{width:30px;height:30px;border-radius:50%;background:#1e56a0;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;flex-shrink:0}
+.sidebar-logout{width:100%;background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.2);border-radius:8px;padding:8px;font-size:12px;cursor:pointer;font-family:inherit;transition:.2s}
+.sidebar-logout:hover{background:rgba(255,255,255,.2)}
+
+.main-content{flex:1;min-width:0;display:flex;flex-direction:column;background:#eef2f7;min-height:100vh}
+.topbar{background:#fff;padding:14px 26px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 2px 8px #0001;flex-wrap:wrap;gap:10px;position:sticky;top:0;z-index:40}
+.topbar-title{font-size:18px;font-weight:800;color:#0f2d5e;display:flex;align-items:center;gap:8px}
+.topbar-date{font-size:11px;color:#888;margin-top:2px}
+.topbar-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.page-view{display:none}
+.page-view.show{display:block}
+.bell-btn{position:relative;background:#f0f4f8;border:none;border-radius:10px;width:38px;height:38px;font-size:17px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.2s}
+.bell-btn:hover{background:#e3e9f2}
+.bell-dot{position:absolute;top:4px;left:4px;width:9px;height:9px;background:#e74c3c;border-radius:50%;border:2px solid #fff;display:none}
+.bell-dot.show{display:block}
+.bell-panel{position:absolute;left:26px;top:60px;width:320px;background:#fff;border-radius:14px;box-shadow:0 12px 36px #0003;z-index:200;max-height:420px;overflow-y:auto;display:none;border:1px solid #eee}
+.bell-panel.show{display:block}
+.bell-item{padding:12px 16px;border-bottom:1px solid #f4f4f4;font-size:12px}
+.bell-item:last-child{border-bottom:none}
+.bell-item-title{font-weight:700;color:#1a2a45;margin-bottom:3px}
+.bell-item-sub{color:#888;font-size:11px}
+.bell-tag{display:inline-block;border-radius:5px;padding:1px 7px;font-size:10px;font-weight:700;margin-top:4px}
+
+/* page header card */
+.page-card{background:#fff;border-radius:14px;padding:18px 22px;margin:18px 22px 0;box-shadow:0 2px 10px #0001}
+.page-card-title{font-weight:800;color:#0f2d5e;font-size:15px;margin-bottom:4px;display:flex;align-items:center;gap:8px}
+.page-card-sub{font-size:12px;color:#888}
+
+/* permission denied */
+.no-access{text-align:center;padding:80px 20px;color:#aaa}
+.no-access .icon{font-size:50px;margin-bottom:14px}
+
+/* tag pills for status */
+.tag-pill{display:inline-flex;align-items:center;gap:4px;border-radius:20px;padding:4px 12px;font-size:11px;font-weight:700}
+
+@media(max-width:900px){
+  .sidebar{position:fixed;right:-240px;transition:.25s;box-shadow:4px 0 20px #0003}
+  .sidebar.mobile-open{right:0}
+  .main-content{width:100%}
+  .mobile-menu-btn{display:flex!important}
+}
+.mobile-menu-btn{display:none;background:#0f2d5e;color:#fff;border:none;border-radius:8px;width:36px;height:36px;font-size:16px;cursor:pointer;align-items:center;justify-content:center}
+</style>
+</head>
+<body>
+
+<!-- ===== LOGIN ===== -->
+<div id="login-screen">
+  <div class="login-box">
+    <div id="login-logo-img-wrap" style="margin-bottom:10px">
+      <img id="login-logo-img" src="" style="display:none;width:72px;height:72px;object-fit:contain;margin:0 auto 4px">
+      <div class="login-logo" id="login-logo-emoji">🧳</div>
+    </div>
+    <div class="login-title" style="font-family:'Tajawal',sans-serif;font-size:22px;font-weight:900">شركة دروب للخدمات السياحية</div>
+    <div style="font-size:14px;font-weight:700;color:#0f2d5e;margin-bottom:2px">نظام إدارة الصندوق</div>
+    <div class="login-sub">تسجيل الدخول للمتابعة</div>
+    <input class="login-input" type="text" id="login-user" placeholder="اسم المستخدم">
+    <input class="login-input" type="password" id="login-pass" placeholder="كلمة المرور" onkeydown="if(event.key==='Enter')doLogin()">
+    <button class="login-btn" onclick="doLogin()">🔐 دخول</button>
+    <div class="login-err" id="login-err">اسم المستخدم أو كلمة المرور غير صحيحة</div>
+  </div>
+</div>
+
+<!-- ===== APP SHELL (Sidebar + Main) ===== -->
+<div class="app-shell" id="main-app">
+  <!-- SIDEBAR -->
+  <div class="sidebar" id="sidebar">
+    <div class="sidebar-logo" style="position:relative">
+      <img id="logo-img" src="" style="display:none">
+      <div class="sidebar-logo-emoji" id="logo-emoji">🧳</div>
+      <div class="sidebar-org" id="org-title-display">شركة دروب للخدمات السياحية</div>
+      <div class="sidebar-sub">نظام إدارة الصندوق المتكامل</div>
+      <div id="logo-upload-wrap" style="display:none;margin-top:8px">
+        <label style="background:rgba(255,255,255,.15);border:1px dashed rgba(255,255,255,.4);border-radius:8px;padding:5px 10px;font-size:10px;cursor:pointer;display:inline-block">
+          📷 تغيير الشعار<input type="file" accept="image/*" style="display:none" onchange="uploadLogo(this)">
+        </label>
+      </div>
+    </div>
+    <div class="sidebar-nav" id="sidebar-nav"></div>
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div class="sidebar-avatar" id="sidebar-avatar">M</div>
+        <div>
+          <div style="font-weight:700" id="current-user-name">مستخدم</div>
+          <div style="opacity:.6;font-size:10px" id="current-user-role">مستخدم</div>
+        </div>
+      </div>
+      <button class="sidebar-logout" onclick="doLogout()">🚪 تسجيل الخروج</button>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div class="main-content">
+    <div class="topbar">
+      <div style="display:flex;align-items:center;gap:10px">
+        <button class="mobile-menu-btn" onclick="document.getElementById('sidebar').classList.toggle('mobile-open')">☰</button>
+        <div>
+          <div class="topbar-title" id="page-title">🏠 الرئيسية</div>
+          <div class="topbar-date" id="header-date"></div>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div style="position:relative">
+          <button class="bell-btn" onclick="toggleBell()">🔔<span class="bell-dot" id="bell-dot"></span></button>
+          <div class="bell-panel" id="bell-panel"></div>
+        </div>
+        <button class="btn-hdr" onclick="openOverlay('print-overlay')">🖨️ طباعة</button>
+        <button class="btn-hdr" id="btn-manage-progs" onclick="openManageProgs()" style="display:none">🏷️ البرامج</button>
+        <button class="btn-hdr" id="btn-admin-settings" onclick="openOverlay('admin-overlay')" style="display:none">⚙️ إدارة</button>
+        <button class="btn-hdr-main" onclick="openAdd()">＋ قيد جديد</button>
+      </div>
+    </div>
+
+    <!-- ===== PAGE: DASHBOARD ===== -->
+    <div class="page-view show" id="page-dashboard">
+
+<!-- ===== PROGRAM SWITCHER ===== -->
+<div class="page-card" style="margin-bottom:0">
+  <div class="page-card-title" style="margin-bottom:10px">📊 عرض الصندوق</div>
+  <div class="prog-bar" id="prog-bar" style="background:none;padding:0;border:none;box-shadow:none"></div>
+</div>
+
+<!-- ===== STATS ===== -->
+<div class="stats">
+  <div class="stat-card" style="border-color:#0f2d5e">
+    <div class="stat-top"><span class="stat-icon">💼</span><span class="stat-num" id="s-balance" style="color:#0f2d5e">0</span></div>
+    <div class="stat-label">رصيد الصندوق</div>
+    <div class="stat-sub" id="s-balance-sub">ر.ق</div>
+  </div>
+  <div class="stat-card" style="border-color:#0a7c4e">
+    <div class="stat-top"><span class="stat-icon">📈</span><span class="stat-num" id="s-income" style="color:#0a7c4e">0</span></div>
+    <div class="stat-label">إجمالي الإيرادات</div>
+    <div class="stat-sub" id="s-income-count">0 قيد</div>
+  </div>
+  <div class="stat-card" style="border-color:#c0392b">
+    <div class="stat-top"><span class="stat-icon">📉</span><span class="stat-num" id="s-expense" style="color:#c0392b">0</span></div>
+    <div class="stat-label">إجمالي المصروفات</div>
+    <div class="stat-sub" id="s-expense-count">0 قيد</div>
+  </div>
+  <div class="stat-card" style="border-color:#7d3c98">
+    <div class="stat-top"><span class="stat-icon">📋</span><span class="stat-num" id="s-count" style="color:#7d3c98">0</span></div>
+    <div class="stat-label">إجمالي القيود</div>
+    <div class="stat-sub" id="s-today">اليوم: 0</div>
+  </div>
+</div>
+
+<!-- ===== TOTALS BAR ===== -->
+<div class="totals-bar">
+  <div class="total-item">
+    <div class="total-icon" style="background:#e8f0fb">📊</div>
+    <div>
+      <div class="total-lbl">الرصيد الافتتاحي</div>
+      <div class="total-val" id="t-opening" style="color:#0f2d5e">0 ر.ق</div>
+    </div>
+  </div>
+  <div class="divider"></div>
+  <div class="total-item">
+    <div class="total-icon" style="background:#d5f5e3">💹</div>
+    <div>
+      <div class="total-lbl">صافي هذا الشهر</div>
+      <div class="total-val" id="t-month" style="color:#0a7c4e">0 ر.ق</div>
+    </div>
+  </div>
+  <div class="divider"></div>
+  <div class="total-item">
+    <div class="total-icon" style="background:#fef9c3">📅</div>
+    <div>
+      <div class="total-lbl">حركة اليوم</div>
+      <div class="total-val" id="t-today" style="color:#b45309">0 ر.ق</div>
+    </div>
+  </div>
+  <div class="divider"></div>
+  <div class="total-item">
+    <div class="total-icon" style="background:#fde8e8">⚠️</div>
+    <div>
+      <div class="total-lbl">أكبر مصروف</div>
+      <div class="total-val" id="t-max-exp" style="color:#c0392b">0 ر.ق</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== CONTROLS ===== -->
+<div class="controls">
+  <div class="search-box">
+    <span class="search-icon">🔍</span>
+    <input type="text" id="search-inp" placeholder="بحث في القيود..." oninput="renderTable()">
+  </div>
+  <select class="prog-filter" id="prog-filter" onchange="renderTable()">
+    <option value="all">كل البرامج</option>
+  </select>
+  <div class="filter-group" id="type-filters"></div>
+  <div class="filter-group" id="cat-filters"></div>
+  <div class="date-filter">
+    <label>من:</label>
+    <input type="date" id="f-from" onchange="renderTable()">
+    <label>إلى:</label>
+    <input type="date" id="f-to" onchange="renderTable()">
+  </div>
+  <button class="fbtn" onclick="clearFilters()" style="background:#fde8e8;color:#c0392b">× مسح</button>
+  <button class="fbtn" onclick="showProgStats()" style="background:#e8f0fb;color:#0f2d5e;font-weight:700">📊 إحصائية البرامج</button>
+</div>
+
+<!-- ===== CHARTS ===== -->
+<div class="chart-section">
+  <div class="chart-box">
+    <div class="chart-title">📊 أكثر الفئات إنفاقاً</div>
+    <div id="cat-chart"></div>
+  </div>
+  <div class="chart-box">
+    <div class="chart-title">🔄 نسبة الإيرادات / المصروفات</div>
+    <div class="donut-wrap">
+      <canvas id="donut-canvas" width="130" height="130"></canvas>
+      <div class="donut-legend" id="donut-legend"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PROGRAM STATS PANEL ===== -->
+<div id="prog-stats-panel" style="margin:14px 24px 0;display:none">
+  <div style="background:#fff;border-radius:14px;padding:20px;box-shadow:0 2px 8px #0001">
+    <div style="font-weight:800;font-size:15px;color:#0f2d5e;margin-bottom:16px;display:flex;align-items:center;gap:8px">
+      📊 الإحصائية الشاملة لكل برنامج
+      <button onclick="document.getElementById('prog-stats-panel').style.display='none'" style="background:#fde8e8;color:#c0392b;border:none;border-radius:6px;padding:3px 9px;cursor:pointer;font-size:11px;margin-right:auto">إغلاق ✕</button>
+    </div>
+    <div id="prog-stats-content" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px"></div>
+  </div>
+</div>
+<div style="height:24px"></div>
+</div> <!-- /page-dashboard -->
+
+<!-- ===== PAGE: LEDGER (سجل القيود) ===== -->
+<div class="page-view" id="page-ledger">
+  <div class="page-card">
+    <div class="page-card-title">📋 سجل القيود</div>
+    <div class="page-card-sub">عرض مبسّط: التاريخ، البيان، المبلغ، الحالة — اضغط "تفاصيل" لعرض كافة بيانات القيد</div>
+  </div>
+
+  <!-- ===== CONTROLS ===== -->
+  <div class="controls">
+    <div class="search-box">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="search-inp" placeholder="بحث في القيود..." oninput="renderTable()">
+    </div>
+    <select class="prog-filter" id="prog-filter" onchange="renderTable()">
+      <option value="all">كل البرامج</option>
+    </select>
+    <div class="filter-group" id="type-filters"></div>
+    <div class="filter-group" id="cat-filters"></div>
+    <div class="date-filter">
+      <label>من:</label>
+      <input type="date" id="f-from" onchange="renderTable()">
+      <label>إلى:</label>
+      <input type="date" id="f-to" onchange="renderTable()">
+    </div>
+    <button class="fbtn" onclick="clearFilters()" style="background:#fde8e8;color:#c0392b">× مسح</button>
+  </div>
+
+  <!-- ===== TABLE ===== -->
+  <div class="table-section">
+    <div class="table-header">
+      <span class="table-title">📋 سجل القيود</span>
+      <span class="table-count" id="tbl-count">0 قيد</span>
+    </div>
+    <div style="overflow-x:auto">
+      <table>
+        <thead>
+          <tr>
+            <th onclick="sortBy('date')" style="cursor:pointer">التاريخ ⇅</th>
+            <th>البيان</th>
+            <th onclick="sortBy('amount')" style="cursor:pointer">المبلغ (ر.ق) ⇅</th>
+            <th>الحالة</th>
+            <th>التفاصيل</th>
+          </tr>
+        </thead>
+        <tbody id="tbl-body"></tbody>
+        <tfoot>
+          <tr>
+            <td colspan="2" style="color:#0f2d5e;font-size:13px">الرصيد الختامي للعرض الحالي</td>
+            <td id="tbl-footer-balance" style="font-size:15px"></td>
+            <td colspan="2"></td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+    <div class="pagination">
+      <span class="page-info" id="page-info"></span>
+      <div class="page-btns" id="page-btns"></div>
+    </div>
+  </div>
+  <div style="height:30px"></div>
+</div> <!-- /page-ledger -->
+
+<!-- ===== PAGE: STATISTICS (الحركة والإحصائيات) ===== -->
+<div class="page-view" id="page-stats">
+  <div class="page-card">
+    <div class="page-card-title">📊 الحركة والإحصائيات</div>
+    <div class="page-card-sub">رصيد كل برنامج وحركته المالية منفصلة بالكامل</div>
+  </div>
+  <div id="stats-prog-boxes" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin:16px 22px"></div>
+  <div class="chart-section" style="margin-top:0">
+    <div class="chart-box">
+      <div class="chart-title">📊 أكثر الفئات إنفاقاً</div>
+      <div id="cat-chart"></div>
+    </div>
+    <div class="chart-box">
+      <div class="chart-title">🔄 نسبة الإيرادات / المصروفات</div>
+      <div class="donut-wrap">
+        <canvas id="donut-canvas" width="130" height="130"></canvas>
+        <div class="donut-legend" id="donut-legend"></div>
+      </div>
+    </div>
+  </div>
+  <div style="height:30px"></div>
+</div>
+
+<!-- ===== PAGE: VOUCHERS (سندات الصرف) ===== -->
+<div class="page-view" id="page-vouchers">
+  <div class="page-card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+    <div>
+      <div class="page-card-title">🧾 سندات الصرف</div>
+      <div class="page-card-sub">إنشاء وحفظ سندات الصرف — تُخصَم تلقائياً من رصيد البرنامج</div>
+    </div>
+    <button class="btn-hdr-main" onclick="openVoucherModal()">＋ سند صرف جديد</button>
+  </div>
+  <div class="controls">
+    <select class="prog-filter" id="vou-filter-prog" onchange="renderVouchers()"><option value="all">كل البرامج</option></select>
+    <input class="login-input" style="width:auto;flex:1;min-width:160px;margin:0" type="text" id="vou-search" placeholder="بحث باسم المستلم..." oninput="renderVouchers()">
+  </div>
+  <div class="table-section">
+    <div class="table-header"><span class="table-title">🧾 سجل سندات الصرف</span><span class="table-count" id="vou-count">0 سند</span></div>
+    <div style="overflow-x:auto"><table>
+      <thead><tr><th>رقم السند</th><th>التاريخ</th><th>البرنامج</th><th>المستلم</th><th>البيان</th><th>المبلغ (ر.ق)</th><th>طريقة الصرف</th><th></th></tr></thead>
+      <tbody id="vou-body"></tbody>
+    </table></div>
+  </div>
+  <div style="height:30px"></div>
+</div>
+
+<!-- ===== PAGE: CUSTODY (صرف عهدة) ===== -->
+<div class="page-view" id="page-custody">
+  <div class="page-card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+    <div>
+      <div class="page-card-title">📦 صرف عُهدة</div>
+      <div class="page-card-sub">إدارة العهد المالية — صرف، تسوية بفواتير، وإغلاق</div>
+    </div>
+    <button class="btn-hdr-main" onclick="openCustodyModal()">＋ صرف عهدة جديدة</button>
+  </div>
+  <div class="stats" style="grid-template-columns:repeat(3,1fr)">
+    <div class="stat-card" style="border-color:#b45309">
+      <div class="stat-top"><span class="stat-icon">🕓</span><span class="stat-num" id="cus-open-count" style="color:#b45309">0</span></div>
+      <div class="stat-label">عهد في ذمة المستلم</div>
+    </div>
+    <div class="stat-card" style="border-color:#0a7c4e">
+      <div class="stat-top"><span class="stat-icon">✅</span><span class="stat-num" id="cus-closed-count" style="color:#0a7c4e">0</span></div>
+      <div class="stat-label">عهد تم إرجاعها / إغلاقها</div>
+    </div>
+    <div class="stat-card" style="border-color:#0f2d5e">
+      <div class="stat-top"><span class="stat-icon">💰</span><span class="stat-num" id="cus-open-amount" style="color:#0f2d5e">0</span></div>
+      <div class="stat-label">إجمالي المبالغ المعلقة (ر.ق)</div>
+    </div>
+  </div>
+  <div class="controls">
+    <div class="filter-group" id="cus-status-filters"></div>
+    <select class="prog-filter" id="cus-filter-prog" onchange="renderCustody()"><option value="all">كل البرامج</option></select>
+  </div>
+  <div class="table-section">
+    <div class="table-header"><span class="table-title">📦 سجل العهد</span><span class="table-count" id="cus-count">0 عهدة</span></div>
+    <div style="overflow-x:auto"><table>
+      <thead><tr><th>رقم العهدة</th><th>المستلم</th><th>البرنامج</th><th>المبلغ</th><th>سبب الصرف</th><th>تاريخ الصرف</th><th>الحالة</th><th>إجراء</th></tr></thead>
+      <tbody id="cus-body"></tbody>
+    </table></div>
+  </div>
+  <div style="height:30px"></div>
+</div>
+
+<!-- ===== PAGE: REWARDS (صرف مكافآت) ===== -->
+<div class="page-view" id="page-rewards">
+  <div class="page-card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+    <div>
+      <div class="page-card-title">🏅 صرف مكافآت</div>
+      <div class="page-card-sub">صرف من رصيد البرنامج + حفظ سند الصرف + متابعة حالة الاستلام</div>
+    </div>
+    <button class="btn-hdr-main" onclick="openRewardModal()">＋ مكافأة جديدة</button>
+  </div>
+  <div class="stats" style="grid-template-columns:repeat(2,1fr)">
+    <div class="stat-card" style="border-color:#b45309">
+      <div class="stat-top"><span class="stat-icon">⏳</span><span class="stat-num" id="rew-pending-count" style="color:#b45309">0</span></div>
+      <div class="stat-label">مكافآت قيد الإنجاز</div>
+    </div>
+    <div class="stat-card" style="border-color:#0a7c4e">
+      <div class="stat-top"><span class="stat-icon">✅</span><span class="stat-num" id="rew-done-count" style="color:#0a7c4e">0</span></div>
+      <div class="stat-label">مكافآت تم الاستلام</div>
+    </div>
+  </div>
+  <div class="controls">
+    <div class="filter-group" id="rew-status-filters"></div>
+    <select class="prog-filter" id="rew-filter-prog" onchange="renderRewards()"><option value="all">كل البرامج</option></select>
+  </div>
+  <div class="table-section">
+    <div class="table-header"><span class="table-title">🏅 سجل المكافآت</span><span class="table-count" id="rew-count">0 مكافأة</span></div>
+    <div style="overflow-x:auto"><table>
+      <thead><tr><th>رقم السند</th><th>المستلم</th><th>البرنامج</th><th>المبلغ</th><th>السبب</th><th>التاريخ</th><th>الحالة</th><th>إجراء</th></tr></thead>
+      <tbody id="rew-body"></tbody>
+    </table></div>
+  </div>
+  <div style="height:30px"></div>
+</div>
+
+<!-- ===== PAGE: FIXED ASSETS (أصول ثابتة) ===== -->
+<div class="page-view" id="page-assets">
+  <div class="page-card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+    <div>
+      <div class="page-card-title">🗄️ الأصول الثابتة</div>
+      <div class="page-card-sub">تتبع الأصول الخارجة من المخزن، المستلمين، الإرجاع، والتلفيات</div>
+    </div>
+    <button class="btn-hdr-main" onclick="openAssetModal()">＋ إخراج أصل جديد</button>
+  </div>
+  <div class="stats" style="grid-template-columns:repeat(4,1fr)">
+    <div class="stat-card" style="border-color:#1d4ed8"><div class="stat-top"><span class="stat-icon">📤</span><span class="stat-num" id="ast-out-count" style="color:#1d4ed8">0</span></div><div class="stat-label">أصول خارجة من المخزن</div></div>
+    <div class="stat-card" style="border-color:#0a7c4e"><div class="stat-top"><span class="stat-icon">✅</span><span class="stat-num" id="ast-closed-count" style="color:#0a7c4e">0</span></div><div class="stat-label">أصول تم إغلاقها (أُرجعت)</div></div>
+    <div class="stat-card" style="border-color:#c0392b"><div class="stat-top"><span class="stat-icon">⚠️</span><span class="stat-num" id="ast-damaged-count" style="color:#c0392b">0</span></div><div class="stat-label">أصول تالفة أو ضائعة</div></div>
+    <div class="stat-card" style="border-color:#7d3c98"><div class="stat-top"><span class="stat-icon">📋</span><span class="stat-num" id="ast-total-count" style="color:#7d3c98">0</span></div><div class="stat-label">إجمالي السجلات</div></div>
+  </div>
+  <div class="controls">
+    <div class="filter-group" id="ast-status-filters"></div>
+    <select class="prog-filter" id="ast-filter-prog" onchange="renderAssets()"><option value="all">كل البرامج</option></select>
+  </div>
+  <div class="table-section">
+    <div class="table-header"><span class="table-title">🗄️ سجل الأصول الثابتة</span><span class="table-count" id="ast-count">0 سجل</span></div>
+    <div style="overflow-x:auto"><table>
+      <thead><tr><th>اسم الأصل</th><th>العدد</th><th>البرنامج</th><th>المستلم</th><th>تاريخ الصرف</th><th>الحالة</th><th>إجراء</th></tr></thead>
+      <tbody id="ast-body"></tbody>
+    </table></div>
+  </div>
+  <div style="height:30px"></div>
+</div>
+
+<!-- ===== PAGE: TASKS (مهام تحت المتابعة) ===== -->
+<div class="page-view" id="page-tasks">
+  <div class="page-card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+    <div>
+      <div class="page-card-title">🗂️ المهام تحت المتابعة</div>
+      <div class="page-card-sub">متابعة المهام مع تنبيه تلقائي عند اقتراب أو تجاوز الاستحقاق</div>
+    </div>
+    <button class="btn-hdr-main" onclick="openTaskModal()">＋ مهمة جديدة</button>
+  </div>
+  <div class="controls">
+    <div class="filter-group" id="task-status-filters"></div>
+  </div>
+  <div id="task-cards" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin:0 22px"></div>
+  <div style="height:30px"></div>
+</div>
+
+  </div> <!-- /main-content -->
+</div> <!-- /app-shell -->
+
+<div class="overlay" id="form-overlay" onclick="closeFormOv(event)">
+  <div class="modal">
+    <div class="modal-hdr">
+      <span class="modal-title" id="form-title">➕ إضافة قيد جديد</span>
+      <button class="modal-close" onclick="closeOverlay('form-overlay')">✕</button>
+    </div>
+    <div class="type-toggle">
+      <button class="type-btn" id="btn-in" onclick="setType('in')">📈 إيراد</button>
+      <button class="type-btn" id="btn-out" onclick="setType('out')">📉 مصروف</button>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">التاريخ *</label>
+        <input class="form-input" type="date" id="f-date">
+      </div>
+      <div class="form-group">
+        <label class="form-label">رقم المرجع</label>
+        <input class="form-input" type="text" id="f-ref" placeholder="رقم الفاتورة / الوصل...">
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">البرنامج *</label>
+        <select class="form-select" id="f-prog"></select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">الفئة *</label>
+        <select class="form-select" id="f-cat"></select>
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">البيان *</label>
+      <input class="form-input" type="text" id="f-desc" placeholder="اكتب وصف العملية...">
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">المبلغ (ر.ق) *</label>
+        <input class="form-input" type="number" id="f-amount" placeholder="0.00" min="0" step="0.01">
+      </div>
+      <div class="form-group">
+        <label class="form-label">طريقة الدفع</label>
+        <select class="form-select" id="f-method">
+          <option>فاتورة</option>
+          <option>تحويل بنكي</option>
+          <option>دفع نقدي</option>
+          <option>بسند</option>
+          <option>أمر دفع</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">اسم الصارف / المستلم</label>
+      <input class="form-input" type="text" id="f-payer" placeholder="اسم من قام بصرف أو استلام المبلغ...">
+    </div>
+    <div class="form-group">
+      <label class="form-label">ملاحظة</label>
+      <input class="form-input" type="text" id="f-note" placeholder="أي تفاصيل إضافية...">
+    </div>
+    <div class="form-group">
+      <label class="form-label">💳 حالة الدفع</label>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <label style="display:flex;align-items:center;gap:6px;cursor:pointer;padding:8px 14px;border:1.5px solid #d1d9e6;border-radius:9px;font-size:13px;font-weight:600;transition:.2s" id="pay-lbl-done" onclick="setPayStatus('done')">
+          <input type="radio" name="pay-status" id="pay-done" value="done" style="accent-color:#0a7c4e"> ✅ تم الدفع
+        </label>
+        <label style="display:flex;align-items:center;gap:6px;cursor:pointer;padding:8px 14px;border:1.5px solid #d1d9e6;border-radius:9px;font-size:13px;font-weight:600;transition:.2s" id="pay-lbl-pending" onclick="setPayStatus('pending')">
+          <input type="radio" name="pay-status" id="pay-pending" value="pending" style="accent-color:#f59e0b"> ⏳ قيد الإجراء
+        </label>
+        <label style="display:flex;align-items:center;gap:6px;cursor:pointer;padding:8px 14px;border:1.5px solid #d1d9e6;border-radius:9px;font-size:13px;font-weight:600;transition:.2s" id="pay-lbl-no" onclick="setPayStatus('no')">
+          <input type="radio" name="pay-status" id="pay-no" value="no" style="accent-color:#c0392b"> ❌ لم يتم الدفع
+        </label>
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">📎 إرفاق فاتورة / إيصال</label>
+      <div class="attach-zone" id="attach-zone"
+           ondragover="event.preventDefault();this.classList.add('drag')"
+           ondragleave="this.classList.remove('drag')"
+           ondrop="handleDrop(event)">
+        <input type="file" id="f-invoice" accept="image/*,.pdf" onchange="handleFileSelect(this)">
+        <div class="attach-icon">📄</div>
+        <div class="attach-text">اسحب الملف هنا أو <span style="color:#1e56a0;font-weight:700">اضغط للاختيار</span></div>
+        <div class="attach-hint">يدعم: صور (JPG, PNG) وملفات PDF • الحد الأقصى 5MB</div>
+      </div>
+      <div class="attach-preview" id="attach-preview" style="display:none">
+        <div id="attach-thumb"></div>
+        <div class="attach-preview-info">
+          <div class="attach-preview-name" id="attach-name"></div>
+          <div class="attach-preview-size" id="attach-size"></div>
+        </div>
+        <button class="attach-remove" onclick="removeAttachment()">✕ حذف</button>
+      </div>
+    </div>
+    <div class="form-actions">
+      <button class="btn-submit" id="f-submit" onclick="submitForm()">حفظ القيد</button>
+      <button class="btn-cancel" onclick="closeOverlay('form-overlay')">إلغاء</button>
+    </div>
+  </div>
+</div>
+
+<!-- ======= DELETE CONFIRM ======= -->
+<div class="overlay" id="del-overlay">
+  <div class="modal confirm-modal">
+    <div class="confirm-icon">🗑️</div>
+    <div class="modal-title" style="text-align:center;margin-bottom:10px">تأكيد الحذف</div>
+    <div class="confirm-msg">هل أنت متأكد من حذف هذا القيد؟<br>لا يمكن التراجع عن هذه العملية.</div>
+    <div class="form-actions">
+      <button class="btn-danger" onclick="doDelete()">حذف</button>
+      <button class="btn-cancel" onclick="closeOverlay('del-overlay')">إلغاء</button>
+    </div>
+  </div>
+</div>
+
+<!-- ======= ADD PROGRAM MODAL ======= -->
+<div class="overlay" id="addprog-overlay" onclick="if(event.target.id==='addprog-overlay')closeOverlay('addprog-overlay')">
+  <div class="modal" style="width:400px">
+    <div class="modal-hdr">
+      <span class="modal-title">➕ إضافة برنامج جديد</span>
+      <button class="modal-close" onclick="closeOverlay('addprog-overlay')">✕</button>
+    </div>
+    <div class="form-group">
+      <label class="form-label">اسم البرنامج *</label>
+      <input class="form-input" type="text" id="new-prog-name" placeholder="مثال: برنامج الصيف 2026...">
+    </div>
+    <div class="form-group">
+      <label class="form-label">رمز / أيقونة (اختياري)</label>
+      <input class="form-input" type="text" id="new-prog-icon" placeholder="🏕️" maxlength="2">
+    </div>
+    <div class="form-actions">
+      <button class="btn-submit" onclick="addProgram()">إضافة البرنامج</button>
+      <button class="btn-cancel" onclick="closeOverlay('addprog-overlay')">إلغاء</button>
+    </div>
+  </div>
+</div>
+
+<!-- ======= MANAGE PROGRAMS MODAL ======= -->
+<div class="overlay" id="manprog-overlay" onclick="if(event.target.id==='manprog-overlay')closeOverlay('manprog-overlay')">
+  <div class="modal prog-manage-modal">
+    <div class="modal-hdr">
+      <span class="modal-title">⚙️ إدارة البرامج</span>
+      <button class="modal-close" onclick="closeOverlay('manprog-overlay')">✕</button>
+    </div>
+    <div id="prog-list-manage"></div>
+    <div class="form-group" style="margin-top:14px">
+      <label class="form-label">إضافة برنامج جديد</label>
+      <div class="form-row">
+        <input class="form-input" type="text" id="inline-prog-name" placeholder="اسم البرنامج">
+        <input class="form-input" type="text" id="inline-prog-icon" placeholder="🏕️" maxlength="2">
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">إضافة فئة مصروفات مخصصة</label>
+      <div class="form-row">
+        <input class="form-input" type="text" id="new-outcat" placeholder="اسم الفئة الجديدة">
+        <button class="btn-submit" style="padding:9px" onclick="addOutCat()">+ إضافة</button>
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">إضافة فئة إيرادات مخصصة</label>
+      <div class="form-row">
+        <input class="form-input" type="text" id="new-incat" placeholder="اسم الفئة الجديدة">
+        <button class="btn-submit" style="padding:9px" onclick="addInCat()">+ إضافة</button>
+      </div>
+    </div>
+    <div class="form-actions">
+      <button class="btn-submit" onclick="saveInlineProg()">حفظ البرنامج الجديد</button>
+      <button class="btn-cancel" onclick="closeOverlay('manprog-overlay')">إغلاق</button>
+    </div>
+  </div>
+</div>
+
+<!-- ======= ADMIN / USERS MODAL ======= -->
+<div class="overlay" id="admin-overlay" onclick="if(event.target.id==='admin-overlay')closeOverlay('admin-overlay')">
+  <div class="modal admin-modal">
+    <div class="modal-hdr">
+      <span class="modal-title">⚙️ لوحة إدارة المستخدمين</span>
+      <button class="modal-close" onclick="closeOverlay('admin-overlay')">✕</button>
+    </div>
+    <div id="users-list"></div>
+    <div style="margin-top:16px;padding-top:14px;border-top:2px solid #f0f4f8">
+      <div class="modal-title" style="font-size:14px;margin-bottom:12px">➕ إضافة مستخدم جديد</div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">الاسم الكامل</label>
+          <input class="form-input" type="text" id="new-user-name" placeholder="الاسم...">
+        </div>
+        <div class="form-group">
+          <label class="form-label">اسم المستخدم</label>
+          <input class="form-input" type="text" id="new-user-username" placeholder="username">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">كلمة المرور</label>
+          <input class="form-input" type="password" id="new-user-pass" placeholder="كلمة المرور">
+        </div>
+        <div class="form-group">
+          <label class="form-label">الصلاحية</label>
+          <select class="form-select" id="new-user-role">
+            <option value="user">مستخدم (إضافة قيود فقط)</option>
+            <option value="manager">مشرف (إضافة قيود فقط، صلاحيات أوسع لاحقاً)</option>
+            <option value="admin">مدير (كامل الصلاحيات)</option>
+          </select>
+        </div>
+      </div>
+      <button class="btn-submit" onclick="addUser()">إضافة المستخدم</button>
+    </div>
+    <div style="margin-top:14px;padding-top:14px;border-top:2px solid #f0f4f8">
+      <div class="modal-title" style="font-size:14px;margin-bottom:10px">🏢 إعدادات المؤسسة</div>
+      <div class="form-group">
+        <label class="form-label">اسم المؤسسة / الشركة</label>
+        <input class="form-input" type="text" id="org-name-input" placeholder="اسم المؤسسة / الجهة">
+      </div>
+      <div class="form-group">
+        <label class="form-label">الشعار — انقر على الشعار في الهيدر لرفع صورة</label>
+        <div style="background:#f0f4f8;border-radius:8px;padding:10px 14px;font-size:12px;color:#666;">💡 اضغط على مربع الشعار في الشريط العلوي لرفع شعار الشركة</div>
+      </div>
+      <button class="btn-submit" onclick="saveOrgName()">حفظ اسم المؤسسة</button>
+    </div>
+  </div>
+</div>
+
+<!-- ======= REPORT MODAL ======= -->
+<div class="overlay" id="report-overlay" onclick="if(event.target.id==='report-overlay')closeOverlay('report-overlay')">
+  <div class="modal report-modal">
+    <div class="modal-hdr">
+      <span class="modal-title">📊 تقرير المصروفات والإيرادات</span>
+      <button class="modal-close" onclick="closeOverlay('report-overlay')">✕</button>
+    </div>
+    <div class="form-row" style="margin-bottom:14px">
+      <div class="form-group">
+        <label class="form-label">من تاريخ</label>
+        <input class="form-input" type="date" id="rep-from">
+      </div>
+      <div class="form-group">
+        <label class="form-label">إلى تاريخ</label>
+        <input class="form-input" type="date" id="rep-to">
+      </div>
+    </div>
+    <div class="form-group" style="margin-bottom:14px">
+      <label class="form-label">🖨️ طباعة تقرير برنامج محدد</label>
+      <select class="form-select" id="rep-print-prog"></select>
+    </div>
+    <button class="btn-submit" style="margin-bottom:16px" onclick="generateReport()">🔄 تحديث التقرير</button>
+    <div id="report-content"></div>
+    <div class="form-actions" style="margin-top:14px;flex-wrap:wrap;gap:8px">
+      <button class="btn-submit" onclick="printReport(document.getElementById('rep-print-prog').value)">🖨️ طباعة التقرير المحدد</button>
+      <button class="btn-submit" style="background:#117a65" onclick="exportReportExcel(document.getElementById('rep-print-prog').value)">📥 Excel</button>
+      <button class="btn-cancel" onclick="closeOverlay('report-overlay')">إغلاق</button>
+    </div>
+  </div>
+</div>
+
+<!-- ======= PRINT MODAL ======= -->
+<div class="overlay" id="print-overlay" onclick="if(event.target.id==='print-overlay')closeOverlay('print-overlay')">
+  <div class="modal print-modal">
+    <div class="modal-hdr">
+      <span class="modal-title">🖨️ خيارات الطباعة / التصدير</span>
+      <button class="modal-close" onclick="closeOverlay('print-overlay')">✕</button>
+    </div>
+    <div style="margin-bottom:14px">
+      <div class="print-option selected" onclick="selectPrint(this,'all')">
+        <input type="radio" name="pr" checked> <div><strong>طباعة كل القيود</strong><br><small style="color:#888">كشف كامل بجميع العمليات</small></div>
+      </div>
+      <div class="print-option" onclick="selectPrint(this,'filtered')">
+        <input type="radio" name="pr"> <div><strong>طباعة النتائج الحالية</strong><br><small style="color:#888">فقط ما يظهر في الجدول حالياً</small></div>
+      </div>
+      <div class="print-option" onclick="selectPrint(this,'summary')">
+        <input type="radio" name="pr"> <div><strong>طباعة ملخص الصندوق</strong><br><small style="color:#888">الأرصدة والإحصائيات فقط</small></div>
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">عنوان التقرير</label>
+      <input class="form-input" type="text" id="print-title" value="كشف حساب الصندوق النقدي">
+    </div>
+    <div class="form-actions" style="flex-wrap:wrap;gap:8px">
+      <button class="btn-submit" onclick="doPrint()">🖨️ طباعة الآن</button>
+      <button class="btn-submit" style="background:#117a65" onclick="exportToExcel(printMode==='filtered'?getFiltered():data,'سجل_القيود')">📥 Excel</button>
+      <button class="btn-cancel" onclick="doCsvExport()">📥 CSV</button>
+    </div>
+  </div>
+</div>
+
+<!-- ======= INVOICE VIEWER MODAL ======= -->
+<div class="overlay" id="inv-overlay" onclick="if(event.target.id==='inv-overlay')closeOverlay('inv-overlay')">
+  <div class="modal inv-modal">
+    <div class="modal-hdr">
+      <span class="modal-title" id="inv-modal-title">📎 عرض الفاتورة</span>
+      <button class="modal-close" onclick="closeOverlay('inv-overlay')">✕</button>
+    </div>
+    <div class="inv-viewer" id="inv-viewer"></div>
+    <div class="inv-meta" id="inv-meta"></div>
+    <div class="form-actions" style="margin-top:12px">
+      <button class="btn-submit" onclick="downloadInvoice()">⬇️ تحميل</button>
+      <button class="btn-cancel" onclick="closeOverlay('inv-overlay')">إغلاق</button>
+    </div>
+  </div>
+</div>
+<!-- ======= ENTRY DETAILS VIEWER MODAL ======= -->
+<div class="overlay" id="detail-overlay" onclick="if(event.target.id==='detail-overlay')closeOverlay('detail-overlay')">
+  <div class="modal" style="width:480px">
+    <div class="modal-hdr">
+      <span class="modal-title">📄 تفاصيل القيد</span>
+      <button class="modal-close" onclick="closeOverlay('detail-overlay')">✕</button>
+    </div>
+    <div id="detail-content"></div>
+    <div class="form-actions">
+      <button class="btn-cancel" onclick="closeOverlay('detail-overlay')">إغلاق</button>
+    </div>
+  </div>
+</div>
+
+<!-- ======= PAYMENT VOUCHER MODAL (سند صرف) ======= -->
+<div class="overlay" id="voucher-overlay" onclick="if(event.target.id==='voucher-overlay')closeOverlay('voucher-overlay')">
+  <div class="modal">
+    <div class="modal-hdr">
+      <span class="modal-title">🧾 سند صرف جديد</span>
+      <button class="modal-close" onclick="closeOverlay('voucher-overlay')">✕</button>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">إصرفوا للسيد / السادة *</label>
+        <input class="form-input" type="text" id="vou-recipient" placeholder="اسم المستلم...">
+      </div>
+      <div class="form-group">
+        <label class="form-label">البرنامج (سيُخصَم منه) *</label>
+        <select class="form-select" id="vou-prog"></select>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">مبلغ وقدره (ر.ق) *</label>
+        <input class="form-input" type="number" id="vou-amount" placeholder="0.00" min="0" step="0.01">
+      </div>
+      <div class="form-group">
+        <label class="form-label">التاريخ *</label>
+        <input class="form-input" type="date" id="vou-date">
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">نقداً / شيك رقم</label>
+        <select class="form-select" id="vou-method">
+          <option>نقداً</option><option>شيك</option><option>تحويل بنكي</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">رقم الشيك / المرجع (إن وجد)</label>
+        <input class="form-input" type="text" id="vou-ref" placeholder="رقم الشيك...">
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">وذلك مقابل (البيان) *</label>
+      <input class="form-input" type="text" id="vou-being" placeholder="وصف الغرض من الصرف...">
+    </div>
+    <div class="form-actions" style="flex-wrap:wrap;gap:8px">
+      <button class="btn-submit" onclick="saveVoucher()">💾 حفظ وطباعة السند</button>
+      <button class="btn-cancel" onclick="closeOverlay('voucher-overlay')">إلغاء</button>
+    </div>
+  </div>
+</div>
+
+<!-- ======= CUSTODY MODAL (صرف عهدة) ======= -->
+<div class="overlay" id="custody-overlay" onclick="if(event.target.id==='custody-overlay')closeOverlay('custody-overlay')">
+  <div class="modal">
+    <div class="modal-hdr">
+      <span class="modal-title">📦 صرف عهدة جديدة</span>
+      <button class="modal-close" onclick="closeOverlay('custody-overlay')">✕</button>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">اسم المستلم *</label>
+        <input class="form-input" type="text" id="cus-recipient" placeholder="اسم مستلم العهدة...">
+      </div>
+      <div class="form-group">
+        <label class="form-label">البرنامج (سيُخصَم منه) *</label>
+        <select class="form-select" id="cus-prog"></select>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">مبلغ العهدة (ر.ق) *</label>
+        <input class="form-input" type="number" id="cus-amount" placeholder="0.00" min="0" step="0.01">
+      </div>
+      <div class="form-group">
+        <label class="form-label">تاريخ الصرف *</label>
+        <input class="form-input" type="date" id="cus-date">
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">سبب الصرف *</label>
+      <input class="form-input" type="text" id="cus-reason" placeholder="الغرض من العهدة...">
+    </div>
+    <div class="form-actions" style="flex-wrap:wrap;gap:8px">
+      <button class="btn-submit" onclick="saveCustody()">💾 صرف العهدة</button>
+      <button class="btn-cancel" onclick="closeOverlay('custody-overlay')">إلغاء</button>
+    </div>
+  </div>
+</div>
+
+<!-- ======= CUSTODY SETTLEMENT MODAL (تسوية العهدة) ======= -->
+<div class="overlay" id="settle-overlay" onclick="if(event.target.id==='settle-overlay')closeOverlay('settle-overlay')">
+  <div class="modal" style="width:560px">
+    <div class="modal-hdr">
+      <span class="modal-title">🧮 تسوية العهدة</span>
+      <button class="modal-close" onclick="closeOverlay('settle-overlay')">✕</button>
+    </div>
+    <div id="settle-info" style="background:#f8fafc;border-radius:10px;padding:12px 16px;margin-bottom:14px;font-size:13px"></div>
+    <div id="settle-invoices"></div>
+    <div class="form-row" style="margin-top:10px">
+      <div class="form-group">
+        <label class="form-label">وصف الفاتورة</label>
+        <input class="form-input" type="text" id="settle-inv-desc" placeholder="وصف...">
+      </div>
+      <div class="form-group">
+        <label class="form-label">مبلغ الفاتورة (ر.ق)</label>
+        <input class="form-input" type="number" id="settle-inv-amount" placeholder="0.00" min="0" step="0.01">
+      </div>
+    </div>
+    <button class="btn-cancel" style="width:100%;margin-bottom:14px" onclick="addSettleInvoice()">➕ إضافة فاتورة للتسوية</button>
+    <div style="background:#eef2f9;border-radius:10px;padding:12px 16px;margin-bottom:14px;display:flex;justify-content:space-between;font-weight:800;color:#0f2d5e">
+      <span>المتبقي من العهدة:</span><span id="settle-remaining">0.00 ر.ق</span>
+    </div>
+    <div class="form-actions" style="flex-wrap:wrap;gap:8px">
+      <button class="btn-submit" style="background:#0a7c4e" onclick="closeCustody()">✅ إغلاق العهدة نهائياً</button>
+      <button class="btn-cancel" onclick="closeOverlay('settle-overlay')">إغلاق النافذة</button>
+    </div>
+  </div>
+</div>
+
+<!-- ======= REWARD MODAL (صرف مكافأة) ======= -->
+<div class="overlay" id="reward-overlay" onclick="if(event.target.id==='reward-overlay')closeOverlay('reward-overlay')">
+  <div class="modal">
+    <div class="modal-hdr">
+      <span class="modal-title">🏅 صرف مكافأة جديدة</span>
+      <button class="modal-close" onclick="closeOverlay('reward-overlay')">✕</button>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">اسم المستلم *</label>
+        <input class="form-input" type="text" id="rew-name" placeholder="الاسم الكامل...">
+      </div>
+      <div class="form-group">
+        <label class="form-label">المسمى الوظيفي</label>
+        <input class="form-input" type="text" id="rew-title" placeholder="المنصب / الدور...">
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">مبلغ المكافأة (ر.ق) *</label>
+        <input class="form-input" type="number" id="rew-amount" placeholder="0.00" min="0" step="0.01">
+      </div>
+      <div class="form-group">
+        <label class="form-label">التاريخ *</label>
+        <input class="form-input" type="date" id="rew-date">
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">البرنامج (سيُصرَف منه) *</label>
+        <select class="form-select" id="rew-prog"></select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">طريقة الصرف</label>
+        <select class="form-select" id="rew-method">
+          <option>نقداً</option><option>شيك</option><option>تحويل بنكي</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">سبب المكافأة *</label>
+      <input class="form-input" type="text" id="rew-reason" placeholder="وصف سبب المكافأة...">
+    </div>
+    <div class="form-actions" style="flex-wrap:wrap;gap:8px">
+      <button class="btn-submit" onclick="saveReward()">💾 حفظ وطباعة سند الصرف</button>
+      <button class="btn-cancel" onclick="closeOverlay('reward-overlay')">إلغاء</button>
+    </div>
+  </div>
+</div>
+
+<!-- ======= FIXED ASSET MODAL ======= -->
+<div class="overlay" id="asset-overlay" onclick="if(event.target.id==='asset-overlay')closeOverlay('asset-overlay')">
+  <div class="modal">
+    <div class="modal-hdr">
+      <span class="modal-title">🗄️ إخراج أصل ثابت من المخزن</span>
+      <button class="modal-close" onclick="closeOverlay('asset-overlay')">✕</button>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">اسم الأصل *</label>
+        <input class="form-input" type="text" id="ast-name" placeholder="مثال: كرسي، طاولة، جهاز عرض...">
+      </div>
+      <div class="form-group">
+        <label class="form-label">العدد *</label>
+        <input class="form-input" type="number" id="ast-qty" placeholder="1" min="1" step="1">
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">البرنامج *</label>
+        <select class="form-select" id="ast-prog"></select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">تاريخ الصرف *</label>
+        <input class="form-input" type="date" id="ast-date">
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">اسم المستلم *</label>
+      <input class="form-input" type="text" id="ast-recipient" placeholder="اسم مستلم الأصل...">
+    </div>
+    <div class="form-actions" style="flex-wrap:wrap;gap:8px">
+      <button class="btn-submit" onclick="saveAsset()">💾 حفظ</button>
+      <button class="btn-cancel" onclick="closeOverlay('asset-overlay')">إلغاء</button>
+    </div>
+  </div>
+</div>
+
+<!-- ======= ASSET RETURN/CLOSE MODAL ======= -->
+<div class="overlay" id="asset-return-overlay" onclick="if(event.target.id==='asset-return-overlay')closeOverlay('asset-return-overlay')">
+  <div class="modal" style="width:460px">
+    <div class="modal-hdr">
+      <span class="modal-title">↩️ إرجاع / تصفية الأصل</span>
+      <button class="modal-close" onclick="closeOverlay('asset-return-overlay')">✕</button>
+    </div>
+    <div id="asset-return-info" style="background:#f8fafc;border-radius:10px;padding:12px 16px;margin-bottom:14px;font-size:13px"></div>
+    <div class="form-group">
+      <label class="form-label">حالة الأصل عند الإرجاع</label>
+      <select class="form-select" id="ast-return-status">
+        <option value="closed">✅ تم إغلاق الملف (أُرجع سليماً)</option>
+        <option value="damaged">⚠️ تالف</option>
+        <option value="lost">❌ ضائع</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label class="form-label">ملاحظات</label>
+      <input class="form-input" type="text" id="ast-return-note" placeholder="تفاصيل إضافية...">
+    </div>
+    <div class="form-actions">
+      <button class="btn-submit" onclick="closeAsset()">💾 حفظ</button>
+      <button class="btn-cancel" onclick="closeOverlay('asset-return-overlay')">إلغاء</button>
+    </div>
+  </div>
+</div>
+
+<!-- ======= TASK MODAL ======= -->
+<div class="overlay" id="task-overlay" onclick="if(event.target.id==='task-overlay')closeOverlay('task-overlay')">
+  <div class="modal">
+    <div class="modal-hdr">
+      <span class="modal-title">🗂️ مهمة جديدة تحت المتابعة</span>
+      <button class="modal-close" onclick="closeOverlay('task-overlay')">✕</button>
+    </div>
+    <div class="form-group">
+      <label class="form-label">اسم المهمة *</label>
+      <input class="form-input" type="text" id="task-name" placeholder="وصف المهمة...">
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">تاريخ بدء المهمة *</label>
+        <input class="form-input" type="date" id="task-start">
+      </div>
+      <div class="form-group">
+        <label class="form-label">تاريخ الإنجاز المتوقع *</label>
+        <input class="form-input" type="date" id="task-due">
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">البرنامج المرتبط (اختياري)</label>
+      <select class="form-select" id="task-prog"><option value="">— بدون —</option></select>
+    </div>
+    <div class="form-actions">
+      <button class="btn-submit" onclick="saveTask()">💾 حفظ المهمة</button>
+      <button class="btn-cancel" onclick="closeOverlay('task-overlay')">إلغاء</button>
+    </div>
+  </div>
+</div>
+
+<!-- ======= USER PROGRAM ACCESS MODAL ======= -->
+<div class="overlay" id="user-access-overlay" onclick="if(event.target.id==='user-access-overlay')closeOverlay('user-access-overlay')">
+  <div class="modal" style="width:420px">
+    <div class="modal-hdr">
+      <span class="modal-title">🔐 صلاحيات الاطلاع على البرامج</span>
+      <button class="modal-close" onclick="closeOverlay('user-access-overlay')">✕</button>
+    </div>
+    <div style="font-size:12px;color:#888;margin-bottom:12px">حدد البرامج التي يمكن لهذا المستخدم الاطلاع عليها</div>
+    <div id="user-access-list"></div>
+    <div class="form-actions">
+      <button class="btn-submit" onclick="saveUserAccess()">💾 حفظ الصلاحيات</button>
+      <button class="btn-cancel" onclick="closeOverlay('user-access-overlay')">إلغاء</button>
+    </div>
+  </div>
+</div>
+
+<script>
+let editingVoucherUserAccess=null;
+// ============================================================
+// STATE
+// ============================================================
+let orgLogoDataUrl = null;
+let orgName = 'شركة دروب للخدمات السياحية';
+
+let programs = [
+  {id:'p1', name:'لآلي الخير للفتيات', icon:'🏕️'},
+  {id:'p2', name:'برنامج الشفيع', icon:'🌟'},
+];
+
+let IN_CATS  = ['مبيعات','رسوم','تحصيل ديون','سلف مردودة','تبرعات واردة','إيرادات أخرى'];
+let OUT_CATS = ['مطبوعات ومستلزمات','أنشطة','تصاميم','مكافآت','تغذية','حجوزات','رواتب','إيجار','فواتير','صيانة','مواصلات','تسويق','سلف ممنوحة','مصروفات أخرى'];
+
+// Sequence counters per program
+let seqCounters = {};
+
+let data = [];
+let nextId = 1;
+let editingId = null;
+let deletingId = null;
+let currentType = 'in';
+let filterType = 'all';
+let filterCat  = 'all';
+let filterProg = 'all';
+let sortCol = 'seq';
+let sortDir = -1;
+let page = 1;
+const PER_PAGE = 15;
+let printMode = 'all';
+let currentAttachment = null;
+let viewingInvoice = null;
+let activeProg = 'all'; // 'all' or program id
+
+// Users system
+// role: 'admin' = full control | 'manager' = can add entries+manage some, no users/no edit-ledger | 'user' = add entries only, restricted to allowedPrograms
+let users = [
+  {username:'admin', password:'admin123', name:'المدير العام', role:'admin', allowedPrograms:'all'},
+  {username:'user1', password:'user1234', name:'مستخدم 1', role:'user', allowedPrograms:'all'},
+];
+let currentUser = null;
+
+// New module collections
+let vouchers = [];      // سندات الصرف
+let custodies = [];     // عهد
+let rewards = [];       // مكافآت
+let assets = [];        // أصول ثابتة
+let tasks = [];         // مهام
+let voucherSeq = 0, custodySeq = 0, rewardSeq = 0;
+let curPage = 'dashboard';
+
+// ============================================================
+// PERMISSIONS HELPERS
+// ============================================================
+function userCanSeeProgram(progId){
+  if(!currentUser) return false;
+  if(currentUser.role==='admin') return true;
+  if(currentUser.allowedPrograms==='all') return true;
+  return Array.isArray(currentUser.allowedPrograms) && currentUser.allowedPrograms.includes(progId);
+}
+function visiblePrograms(){
+  return programs.filter(p=>userCanSeeProgram(p.id));
+}
+function canEditLedger(){ return currentUser && currentUser.role==='admin'; }
+function canManageUsers(){ return currentUser && currentUser.role==='admin'; }
+function canEditOrgIdentity(){ return currentUser && currentUser.role==='admin'; }
+
+// ============================================================
+// AUTH
+// ============================================================
+function doLogin(){
+  const u = document.getElementById('login-user').value.trim();
+  const p = document.getElementById('login-pass').value;
+  const found = users.find(x=>x.username===u && x.password===p);
+  if(!found){
+    document.getElementById('login-err').style.display='block';
+    return;
+  }
+  currentUser = found;
+  document.getElementById('login-screen').style.display='none';
+  document.getElementById('main-app').classList.add('show');
+  document.getElementById('current-user-name').textContent = currentUser.name;
+  document.getElementById('current-user-role').textContent = currentUser.role==='admin'?'مدير':(currentUser.role==='manager'?'مشرف':'مستخدم');
+  document.getElementById('sidebar-avatar').textContent = currentUser.name.charAt(0);
+  if(currentUser.role==='admin'){
+    document.getElementById('btn-admin-settings').style.display='flex';
+    document.getElementById('btn-manage-progs').style.display='flex';
+    document.getElementById('logo-upload-wrap').style.display='block';
+  } else {
+    document.getElementById('logo-upload-wrap').style.display='none';
+  }
+  buildSidebarNav();
+  renderProgBar();
+  populateAllProgramSelects();
+  goPage('dashboard');
+  renderTable();
+  refreshBell();
+  document.getElementById('header-date').textContent =
+    'اليوم: '+new Date().toLocaleDateString('en-GB',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+}
+function doLogout(){
+  currentUser=null;
+  document.getElementById('login-screen').style.display='flex';
+  document.getElementById('main-app').classList.remove('show');
+  document.getElementById('login-user').value='';
+  document.getElementById('login-pass').value='';
+  document.getElementById('login-err').style.display='none';
+}
+
+// ============================================================
+// SIDEBAR NAVIGATION
+// ============================================================
+const NAV_ITEMS = [
+  {id:'dashboard', label:'الرئيسية', icon:'🏠'},
+  {id:'ledger',    label:'سجل القيود', icon:'📋'},
+  {id:'stats',     label:'الحركة والإحصائيات', icon:'📊'},
+  {id:'vouchers',  label:'سندات الصرف', icon:'🧾'},
+  {id:'custody',   label:'صرف عهدة', icon:'📦'},
+  {id:'rewards',   label:'صرف مكافآت', icon:'🏅'},
+  {id:'assets',    label:'الأصول الثابتة', icon:'🗄️'},
+  {id:'tasks',     label:'المهام تحت المتابعة', icon:'🗂️'},
+];
+function buildSidebarNav(){
+  const nav=document.getElementById('sidebar-nav');
+  nav.innerHTML = NAV_ITEMS.map(it=>`
+    <div class="nav-item ${curPage===it.id?'active':''}" id="nav-${it.id}" onclick="goPage('${it.id}')">
+      <span class="nav-icon">${it.icon}</span><span>${it.label}</span>
+      ${it.id==='tasks'?'<span class="nav-badge" id="nav-task-badge" style="display:none">0</span>':''}
+    </div>`).join('');
+}
+function goPage(pageId){
+  curPage = pageId;
+  document.querySelectorAll('.page-view').forEach(el=>el.classList.remove('show'));
+  const target = document.getElementById('page-'+pageId);
+  if(target) target.classList.add('show');
+  document.querySelectorAll('.nav-item').forEach(el=>el.classList.remove('active'));
+  const navEl=document.getElementById('nav-'+pageId);
+  if(navEl) navEl.classList.add('active');
+  const it = NAV_ITEMS.find(x=>x.id===pageId);
+  if(it) document.getElementById('page-title').textContent = it.icon+' '+it.label;
+  document.getElementById('sidebar').classList.remove('mobile-open');
+  // Render page-specific content
+  if(pageId==='dashboard'){ renderTable(); renderProgStatsOnDashboard(); }
+  if(pageId==='ledger'){ renderTable(); }
+  if(pageId==='stats'){ renderStatsPage(); }
+  if(pageId==='vouchers'){ renderVouchers(); }
+  if(pageId==='custody'){ renderCustody(); }
+  if(pageId==='rewards'){ renderRewards(); }
+  if(pageId==='assets'){ renderAssets(); }
+  if(pageId==='tasks'){ renderTasks(); }
+}
+
+// ============================================================
+// BELL / NOTIFICATIONS
+// ============================================================
+function toggleBell(){
+  const p=document.getElementById('bell-panel');
+  p.classList.toggle('show');
+  if(p.classList.contains('show')) refreshBell();
+}
+function taskUrgency(t){
+  if(t.status==='done') return 'done';
+  const due=new Date(t.due+'T00:00:00');
+  const now=new Date(); now.setHours(0,0,0,0);
+  const diffDays=Math.ceil((due-now)/86400000);
+  if(diffDays<0) return 'late';
+  if(diffDays<=2) return 'soon';
+  return 'progress';
+}
+function refreshBell(){
+  const active = tasks.filter(t=>t.status!=='done');
+  const urgentCount = active.filter(t=>{const u=taskUrgency(t);return u==='late'||u==='soon';}).length;
+  const dot=document.getElementById('bell-dot');
+  if(dot) dot.classList.toggle('show', urgentCount>0);
+  const badge=document.getElementById('nav-task-badge');
+  if(badge){ if(active.length>0){badge.style.display='flex';badge.textContent=active.length;} else badge.style.display='none'; }
+  const panel=document.getElementById('bell-panel');
+  if(!panel) return;
+  if(!active.length){ panel.innerHTML='<div class="bell-item" style="text-align:center;color:#aaa">لا توجد مهام نشطة</div>'; return; }
+  const tagMap={late:{txt:'⏰ متأخرة',bg:'#fde8e8',col:'#c0392b'},soon:{txt:'🔜 قربت على الاستحقاق',bg:'#fef3c7',col:'#b45309'},progress:{txt:'🔵 قيد الإنجاز',bg:'#dbeafe',col:'#1d4ed8'}};
+  const sorted=active.slice().sort((a,b)=>a.due<b.due?-1:1);
+  panel.innerHTML = sorted.map(t=>{
+    const u=taskUrgency(t); const tag=tagMap[u];
+    return `<div class="bell-item">
+      <div class="bell-item-title">${t.name}</div>
+      <div class="bell-item-sub">📅 الاستحقاق: ${fmtDate(t.due)}</div>
+      <span class="bell-tag" style="background:${tag.bg};color:${tag.col}">${tag.txt}</span>
+    </div>`;
+  }).join('');
+}
+
+// ============================================================
+// LOGO UPLOAD
+// ============================================================
+function uploadLogo(inp){
+  if(!canEditOrgIdentity()){alert('ليس لديك صلاحية تغيير شعار الشركة');return;}
+  if(!inp.files||!inp.files[0]) return;
+  const r=new FileReader();
+  r.onload=e=>{
+    orgLogoDataUrl=e.target.result;
+    document.getElementById('logo-img').src=orgLogoDataUrl;
+    document.getElementById('logo-img').style.display='block';
+    document.getElementById('logo-emoji').style.display='none';
+    try{ localStorage.setItem('droob_org_logo', orgLogoDataUrl); }catch(err){}
+    applyLoginLogo();
+  };
+  r.readAsDataURL(inp.files[0]);
+}
+
+function applyLoginLogo(){
+  if(orgLogoDataUrl){
+    const img=document.getElementById('login-logo-img');
+    const emoji=document.getElementById('login-logo-emoji');
+    if(img){img.src=orgLogoDataUrl;img.style.display='block';}
+    if(emoji){emoji.style.display='none';}
+  }
+}
+
+// Restore logo from a previous session (logo set "outside" before login)
+(function restoreOrgLogo(){
+  try{
+    const saved = localStorage.getItem('droob_org_logo');
+    if(saved){
+      orgLogoDataUrl = saved;
+      applyLoginLogo();
+    }
+  }catch(err){}
+})();
+
+// ============================================================
+// PROGRAMS
+// ============================================================
+function renderProgBar(){
+  const bar = document.getElementById('prog-bar');
+  if(!bar) return;
+  const visible = visiblePrograms();
+  let html = `<button class="prog-tab ${activeProg==='all'?'active':''}" onclick="setActiveProg('all')">📊 كل البرامج</button>`;
+  visible.forEach(p=>{
+    html+=`<button class="prog-tab ${activeProg===p.id?'active':''}" onclick="setActiveProg('${p.id}')">${p.icon} ${p.name}</button>`;
+  });
+  if(currentUser&&currentUser.role==='admin'){
+    html+=`<button class="prog-tab-add" onclick="openOverlay('addprog-overlay')">＋ إضافة برنامج</button>`;
+    html+=`<button class="prog-tab-add" onclick="openManageProgs()">⚙️ إدارة</button>`;
+  }
+  bar.innerHTML=html;
+  populateAllProgramSelects();
+}
+
+// Populate every program <select> across the whole app, respecting permissions
+function populateAllProgramSelects(){
+  const visible = visiblePrograms();
+  const opts = visible.map(p=>`<option value="${p.id}">${p.icon} ${p.name}</option>`).join('');
+  const selectIds = ['prog-filter','f-prog','vou-prog','vou-filter-prog','cus-prog','cus-filter-prog',
+    'rew-prog','rew-filter-prog','ast-prog','ast-filter-prog','task-prog','rep-print-prog'];
+  selectIds.forEach(id=>{
+    const el=document.getElementById(id);
+    if(!el) return;
+    const isFilter = id.includes('filter') || id==='rep-print-prog';
+    const isTask = id==='task-prog';
+    let prefix='';
+    if(isFilter) prefix = id==='rep-print-prog' ? '<option value="all">📊 كل البرامج</option>' : '<option value="all">كل البرامج</option>';
+    if(isTask) prefix = '<option value="">— بدون —</option>';
+    el.innerHTML = prefix + opts;
+  });
+}
+
+function setActiveProg(pid){
+  activeProg=pid;
+  filterProg=pid;
+  document.getElementById('prog-filter').value=pid;
+  page=1; renderProgBar(); renderTable();
+}
+
+function addProgram(){
+  const name=document.getElementById('new-prog-name').value.trim();
+  const icon=document.getElementById('new-prog-icon').value.trim()||'📁';
+  if(!name){alert('يرجى إدخال اسم البرنامج');return;}
+  const id='p'+Date.now();
+  programs.push({id,name,icon});
+  seqCounters[id]=0;
+  document.getElementById('new-prog-name').value='';
+  document.getElementById('new-prog-icon').value='';
+  closeOverlay('addprog-overlay');
+  renderProgBar(); renderTable();
+}
+
+function saveInlineProg(){
+  const name=document.getElementById('inline-prog-name').value.trim();
+  const icon=document.getElementById('inline-prog-icon').value.trim()||'📁';
+  if(!name){alert('يرجى إدخال اسم البرنامج');return;}
+  const id='p'+Date.now();
+  programs.push({id,name,icon});
+  seqCounters[id]=0;
+  document.getElementById('inline-prog-name').value='';
+  document.getElementById('inline-prog-icon').value='';
+  renderProgBar(); openManageProgs();
+}
+
+function openManageProgs(){
+  const list=document.getElementById('prog-list-manage');
+  list.innerHTML=programs.map(p=>`
+    <div class="prog-item">
+      <div class="prog-item-name">${p.icon} ${p.name}</div>
+      <button class="prog-del-btn" onclick="deleteProgram('${p.id}')">حذف</button>
+    </div>`).join('');
+  openOverlay('manprog-overlay');
+}
+
+function deleteProgram(id){
+  if(data.some(r=>r.prog===id)){alert('لا يمكن حذف برنامج يحتوي على قيود.');return;}
+  if(!confirm('هل تريد حذف هذا البرنامج؟')) return;
+  programs=programs.filter(p=>p.id!==id);
+  if(activeProg===id){activeProg='all';filterProg='all';}
+  renderProgBar(); openManageProgs(); renderTable();
+}
+
+function addOutCat(){
+  const v=document.getElementById('new-outcat').value.trim();
+  if(!v||OUT_CATS.includes(v)){alert('الفئة موجودة أو فارغة');return;}
+  OUT_CATS.push(v);
+  document.getElementById('new-outcat').value='';
+  alert('تمت إضافة الفئة: '+v);
+  setType(currentType);
+}
+function addInCat(){
+  const v=document.getElementById('new-incat').value.trim();
+  if(!v||IN_CATS.includes(v)){alert('الفئة موجودة أو فارغة');return;}
+  IN_CATS.push(v);
+  document.getElementById('new-incat').value='';
+  alert('تمت إضافة الفئة: '+v);
+  setType(currentType);
+}
+
+// ============================================================
+// USERS ADMIN
+// ============================================================
+function renderUsersAdmin(){
+  const colors=['#0f2d5e','#0a7c4e','#c0392b','#7d3c98','#b45309'];
+  const roleLabel={admin:'مدير (كامل الصلاحيات)',manager:'مشرف (إضافة فقط)',user:'مستخدم (إضافة فقط)'};
+  document.getElementById('users-list').innerHTML=users.map((u,i)=>`
+    <div class="user-item">
+      <div class="user-item-info">
+        <div class="user-avatar" style="background:${colors[i%colors.length]}">${u.name.charAt(0)}</div>
+        <div>
+          <div style="font-weight:700;font-size:13px">${u.name}</div>
+          <div style="font-size:11px;color:#888">@${u.username} — ${roleLabel[u.role]||u.role}</div>
+          <div style="font-size:10px;color:#aaa">${u.role==='admin'?'🌐 كل البرامج':(u.allowedPrograms==='all'?'🌐 كل البرامج':'🔒 '+(u.allowedPrograms||[]).map(pid=>getProgName(pid)).join('، ')||'لا يوجد')}</div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:6px">
+        ${u.role!=='admin'?`<button class="prog-del-btn" style="background:#e8f0fb;color:#1d4ed8" onclick="openUserAccess('${u.username}')">🔐 صلاحيات</button>`:''}
+        ${u.username!=='admin'?`<button class="prog-del-btn" onclick="deleteUser('${u.username}')">حذف</button>`:''}
+      </div>
+    </div>`).join('');
+  document.getElementById('org-name-input').value=orgName;
+  document.getElementById('org-name-input').disabled = !canEditOrgIdentity();
+}
+
+function openUserAccess(username){
+  editingVoucherUserAccess=username;
+  const u=users.find(x=>x.username===username); if(!u) return;
+  const list=document.getElementById('user-access-list');
+  const allowed = u.allowedPrograms==='all' ? programs.map(p=>p.id) : (u.allowedPrograms||[]);
+  list.innerHTML = `
+    <label style="display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #eee;font-weight:700">
+      <input type="checkbox" id="access-all" ${u.allowedPrograms==='all'?'checked':''} onchange="toggleAccessAll(this)"> الاطلاع على كل البرامج
+    </label>
+    <div id="access-individual" style="${u.allowedPrograms==='all'?'opacity:.4;pointer-events:none':''}">
+    ${programs.map(p=>`
+      <label style="display:flex;align-items:center;gap:8px;padding:7px 0">
+        <input type="checkbox" class="access-prog-cb" value="${p.id}" ${allowed.includes(p.id)?'checked':''}>
+        ${p.icon} ${p.name}
+      </label>`).join('')}
+    </div>`;
+  openOverlay('user-access-overlay');
+}
+function toggleAccessAll(cb){
+  document.getElementById('access-individual').style.cssText = cb.checked ? 'opacity:.4;pointer-events:none' : '';
+}
+function saveUserAccess(){
+  const u=users.find(x=>x.username===editingVoucherUserAccess); if(!u) return;
+  const allCb=document.getElementById('access-all');
+  if(allCb.checked){ u.allowedPrograms='all'; }
+  else {
+    const checked=[...document.querySelectorAll('.access-prog-cb:checked')].map(cb=>cb.value);
+    u.allowedPrograms=checked;
+  }
+  closeOverlay('user-access-overlay');
+  renderUsersAdmin();
+  if(currentUser && currentUser.username===u.username){ currentUser=u; renderProgBar(); renderTable(); }
+}
+
+function addUser(){
+  if(!canManageUsers()){alert('ليس لديك صلاحية إضافة مستخدمين');return;}
+  const name=document.getElementById('new-user-name').value.trim();
+  const username=document.getElementById('new-user-username').value.trim();
+  const pass=document.getElementById('new-user-pass').value;
+  const role=document.getElementById('new-user-role').value;
+  if(!name||!username||!pass){alert('يرجى ملء جميع الحقول');return;}
+  if(users.some(u=>u.username===username)){alert('اسم المستخدم موجود مسبقاً');return;}
+  users.push({username,password:pass,name,role,allowedPrograms:'all'});
+  document.getElementById('new-user-name').value='';
+  document.getElementById('new-user-username').value='';
+  document.getElementById('new-user-pass').value='';
+  renderUsersAdmin();
+}
+
+function deleteUser(username){
+  if(!canManageUsers()){alert('ليس لديك صلاحية حذف المستخدمين');return;}
+  if(!confirm('هل تريد حذف هذا المستخدم؟')) return;
+  users=users.filter(u=>u.username!==username);
+  renderUsersAdmin();
+}
+
+function saveOrgName(){
+  if(!canEditOrgIdentity()){alert('ليس لديك صلاحية تعديل اسم المؤسسة');return;}
+  orgName=document.getElementById('org-name-input').value.trim()||orgName;
+  document.getElementById('org-title-display').textContent=orgName;
+  alert('تم حفظ اسم المؤسسة: '+orgName);
+}
+
+// ============================================================
+// HELPERS
+// ============================================================
+function fmtNum(n){
+  return Number(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+}
+function toHindi(n){
+  return String(n);
+}
+function fmtDate(d){if(!d)return'—';try{return new Date(d+'T00:00:00').toLocaleDateString('en-GB',{year:'numeric',month:'short',day:'numeric'})}catch{return d}}
+
+// Convert a number to Arabic words (for receipts/vouchers)
+function numToArabicWords(num){
+  num = Math.round(Number(num)||0);
+  if(num===0) return 'صفر';
+  const ones=['','واحد','اثنان','ثلاثة','أربعة','خمسة','ستة','سبعة','ثمانية','تسعة'];
+  const onesF=['','واحدة','اثنتان','ثلاث','أربع','خمس','ست','سبع','ثمان','تسع'];
+  const teens=['عشرة','أحد عشر','اثنا عشر','ثلاثة عشر','أربعة عشر','خمسة عشر','ستة عشر','سبعة عشر','ثمانية عشر','تسعة عشر'];
+  const tens=['','عشرة','عشرون','ثلاثون','أربعون','خمسون','ستون','سبعون','ثمانون','تسعون'];
+  const hundreds=['','مائة','مائتان','ثلاثمائة','أربعمائة','خمسمائة','ستمائة','سبعمائة','ثمانمائة','تسعمائة'];
+  function threeDigits(n){
+    let s='';
+    const h=Math.floor(n/100), t=Math.floor((n%100)/10), o=n%10;
+    if(h>0) s+=hundreds[h];
+    const rem=n%100;
+    if(rem>0){
+      if(s) s+=' و';
+      if(rem<10) s+=ones[rem];
+      else if(rem<20) s+=teens[rem-10];
+      else { s+= (o>0?ones[o]+' و':'') + tens[t]; }
+    }
+    return s;
+  }
+  function groupName(n, singular, dual, plural){
+    if(n===1) return singular;
+    if(n===2) return dual;
+    if(n>=3 && n<=10) return plural;
+    return singular;
+  }
+  const groups=[
+    {div:1000000000, singular:'مليار', dual:'ملياران', plural:'مليارات'},
+    {div:1000000, singular:'مليون', dual:'مليونان', plural:'ملايين'},
+    {div:1000, singular:'ألف', dual:'ألفان', plural:'آلاف'},
+  ];
+  let remainder = num;
+  let parts=[];
+  groups.forEach(g=>{
+    const count=Math.floor(remainder/g.div);
+    if(count>0){
+      remainder -= count*g.div;
+      if(count===1) parts.push(g.singular);
+      else if(count===2) parts.push(g.dual);
+      else if(count<=10) parts.push(threeDigits(count)+' '+g.plural);
+      else parts.push(threeDigits(count)+' '+g.singular);
+    }
+  });
+  if(remainder>0) parts.push(threeDigits(remainder));
+  return parts.join(' و') || 'صفر';
+}
+function amountInWords(amount){
+  amount = Number(amount)||0;
+  const riyals = Math.floor(amount);
+  const dirhams = Math.round((amount - riyals)*100);
+  let txt = numToArabicWords(riyals) + ' ' + (riyals===1?'ريال قطري فقط':riyals===2?'ريالان قطريان فقط':(riyals>=3&&riyals<=10?'ريالات قطرية فقط':'ريال قطري فقط'));
+  if(dirhams>0) txt += ' و' + numToArabicWords(dirhams) + ' درهم';
+  return txt + ' لا غير';
+}
+function today(){return new Date().toISOString().split('T')[0]}
+function thisMonth(){return today().slice(0,7)}
+function getProgName(id){const p=programs.find(x=>x.id===id);return p?p.icon+' '+p.name:id||'—'}
+function getProgBalance(progId){
+  const rows=data.filter(r=>r.prog===progId);
+  const inc=rows.filter(r=>r.type==='in').reduce((s,r)=>s+r.amount,0);
+  const exp=rows.filter(r=>r.type==='out').reduce((s,r)=>s+r.amount,0);
+  return {inc,exp,bal:inc-exp,count:rows.length};
+}
+// Adds a ledger entry programmatically (used by vouchers/custody/rewards) and auto-deducts from program
+function addLedgerEntry({date,prog,desc,amount,method,payer,note,cat}){
+  globalSeqCounter++;
+  const seqNum=String(globalSeqCounter).padStart(4,'0');
+  const entry={
+    id:nextId++, seqNum, date, type:'out', cat:cat||'مصروفات أخرى', prog, desc,
+    ref:'', amount, method:method||'نقداً', payer:payer||'', note:note||'',
+    invoice:null, payStatus:'done',
+    enteredBy:currentUser?currentUser.name:'', createdBy:currentUser?currentUser.name:''
+  };
+  data.push(entry);
+  return entry;
+}
+
+// ============================================================
+// STATS PAGE (per-program balance + movement)
+// ============================================================
+function renderStatsPage(){
+  const visible=visiblePrograms();
+  const box=document.getElementById('stats-prog-boxes');
+  if(!box) return;
+  if(!visible.length){ box.innerHTML='<div class="no-access"><div class="icon">🔒</div>لا تملك صلاحية الاطلاع على أي برنامج</div>'; }
+  else {
+    box.innerHTML=visible.map(p=>{
+      const {inc,exp,bal,count}=getProgBalance(p.id);
+      const pct=inc+exp>0?Math.round(inc/(inc+exp)*100):0;
+      return `<div style="background:#fff;border-radius:14px;padding:18px;box-shadow:0 2px 10px #0001;border-top:4px solid #0f2d5e">
+        <div style="font-weight:800;color:#0f2d5e;font-size:15px;margin-bottom:12px">${p.icon} ${p.name}</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px">
+          <div style="background:#d5f5e3;border-radius:8px;padding:9px;text-align:center"><div style="font-weight:800;color:#0a7c4e">${fmtNum(inc)}</div><div style="font-size:10px;color:#0a7c4e">إيرادات</div></div>
+          <div style="background:#fde8e8;border-radius:8px;padding:9px;text-align:center"><div style="font-weight:800;color:#c0392b">${fmtNum(exp)}</div><div style="font-size:10px;color:#c0392b">مصروفات</div></div>
+        </div>
+        <div style="background:${bal>=0?'#e8f0fb':'#fde8e8'};border-radius:8px;padding:10px;text-align:center;margin-bottom:10px">
+          <div style="font-size:18px;font-weight:800;color:${bal>=0?'#0f2d5e':'#c0392b'}">${fmtNum(bal)}</div>
+          <div style="font-size:10px;color:#666">الرصيد الصافي (ر.ق)</div>
+        </div>
+        <div style="height:6px;background:#f0f4f8;border-radius:99px;overflow:hidden;margin-bottom:6px"><div style="height:100%;width:${pct}%;background:#0a7c4e"></div></div>
+        <div style="font-size:11px;color:#888">📋 ${count} قيد — نسبة الإيرادات ${pct}%</div>
+      </div>`;
+    }).join('');
+  }
+  // Charts use only visible-program data
+  const subset = data.filter(r=>userCanSeeProgram(r.prog));
+  const inc=subset.filter(r=>r.type==='in').reduce((s,r)=>s+r.amount,0);
+  const exp=subset.filter(r=>r.type==='out').reduce((s,r)=>s+r.amount,0);
+  updateCharts(inc,exp,subset);
+}
+function renderProgStatsOnDashboard(){ /* dashboard keeps its existing prog-stats-panel feature on demand */ }
+
+let globalSeqCounter = 0;
+function nextSeq(progId){
+  globalSeqCounter++;
+  return String(globalSeqCounter).padStart(4,'0');
+}
+
+function getFiltered(){
+  const q=document.getElementById('search-inp').value.toLowerCase();
+  const from=document.getElementById('f-from').value;
+  const to=document.getElementById('f-to').value;
+  const pf=document.getElementById('prog-filter').value;
+  return data.filter(r=>{
+    if(!userCanSeeProgram(r.prog)) return false;
+    if(filterType!=='all'&&r.type!==filterType) return false;
+    if(filterCat!=='all'&&r.cat!==filterCat) return false;
+    if(pf!=='all'&&r.prog!==pf) return false;
+    if(from&&r.date<from) return false;
+    if(to&&r.date>to) return false;
+    if(q&&!r.desc.toLowerCase().includes(q)&&!r.cat.toLowerCase().includes(q)
+         &&!(r.ref||'').toLowerCase().includes(q)&&!(r.note||'').toLowerCase().includes(q)
+         &&!(r.payer||'').toLowerCase().includes(q)) return false;
+    return true;
+  }).sort((a,b)=>{
+    let va=a[sortCol],vb=b[sortCol];
+    if(sortCol==='amount'){va=a.type==='in'?a.amount:-a.amount;vb=b.type==='in'?b.amount:-b.amount;}
+    if(sortCol==='seq'){va=a.id;vb=b.id;}
+    return va<vb?-sortDir:va>vb?sortDir:0;
+  });
+}
+
+// ============================================================
+// STATS
+// ============================================================
+function updateStats(){
+  const subset = activeProg==='all'?data:data.filter(r=>r.prog===activeProg);
+  const inc=subset.filter(r=>r.type==='in').reduce((s,r)=>s+r.amount,0);
+  const exp=subset.filter(r=>r.type==='out').reduce((s,r)=>s+r.amount,0);
+  const bal=inc-exp;
+  const todayStr=today();
+  const todayItems=subset.filter(r=>r.date===todayStr);
+  const todayNet=todayItems.reduce((s,r)=>s+(r.type==='in'?r.amount:-r.amount),0);
+  const monthItems=subset.filter(r=>r.date.startsWith(thisMonth()));
+  const monthNet=monthItems.reduce((s,r)=>s+(r.type==='in'?r.amount:-r.amount),0);
+  const maxExp=subset.filter(r=>r.type==='out').reduce((mx,r)=>r.amount>mx?r.amount:mx,0);
+  const opening=subset.find(r=>r.type==='in'&&r.desc.includes('افتتاحي'));
+  document.getElementById('s-balance').textContent=fmtNum(Math.abs(bal));
+  document.getElementById('s-balance').style.color=bal>=0?'#0f2d5e':'#c0392b';
+  document.getElementById('s-income').textContent=fmtNum(inc);
+  document.getElementById('s-expense').textContent=fmtNum(exp);
+  document.getElementById('s-count').textContent=toHindi(subset.length);
+  document.getElementById('s-income-count').textContent=toHindi(subset.filter(r=>r.type==='in').length)+' قيد';
+  document.getElementById('s-expense-count').textContent=toHindi(subset.filter(r=>r.type==='out').length)+' قيد';
+  document.getElementById('s-today').textContent='اليوم: '+todayItems.length;
+  document.getElementById('t-opening').textContent=fmtNum(opening?opening.amount:0)+' ر.ق';
+  document.getElementById('t-month').textContent=(monthNet>=0?'+':'')+fmtNum(monthNet)+' ر.ق';
+  document.getElementById('t-month').style.color=monthNet>=0?'#0a7c4e':'#c0392b';
+  document.getElementById('t-today').textContent=(todayNet>=0?'+':'')+fmtNum(todayNet)+' ر.ق';
+  document.getElementById('t-today').style.color=todayNet>=0?'#0a7c4e':'#c0392b';
+  document.getElementById('t-max-exp').textContent=fmtNum(maxExp)+' ر.ق';
+  updateCharts(inc,exp,subset);
+}
+
+// ============================================================
+// CHARTS
+// ============================================================
+function updateCharts(inc,exp,subset){
+  const catTotals={};
+  subset.filter(r=>r.type==='out').forEach(r=>{catTotals[r.cat]=(catTotals[r.cat]||0)+r.amount;});
+  const sorted=Object.entries(catTotals).sort((a,b)=>b[1]-a[1]).slice(0,6);
+  const maxVal=sorted.length?sorted[0][1]:1;
+  const colors=['#1a5276','#117a65','#7d6608','#6e2f1a','#4a235a','#1b2631'];
+  const cc=document.getElementById('cat-chart');
+  if(!sorted.length){cc.innerHTML='<div style="text-align:center;color:#ccc;padding:20px">لا توجد مصروفات</div>';
+  } else {
+    cc.innerHTML=sorted.map((e,i)=>`
+      <div class="bar-row">
+        <div class="bar-label" title="${e[0]}">${e[0]}</div>
+        <div class="bar-track">
+          <div class="bar-fill" style="width:${Math.max(8,e[1]/maxVal*100)}%;background:${colors[i%colors.length]}">
+            <span class="bar-val">${fmtNum(e[1])}</span>
+          </div>
+        </div>
+      </div>`).join('');
+  }
+  const canvas=document.getElementById('donut-canvas');
+  const ctx=canvas.getContext('2d');
+  ctx.clearRect(0,0,130,130);
+  const total=inc+exp||1;
+  const angles=[inc/total*Math.PI*2,exp/total*Math.PI*2];
+  const dc=['#0a7c4e','#c0392b'];
+  let start=-Math.PI/2;
+  angles.forEach((a,i)=>{ctx.beginPath();ctx.moveTo(65,65);ctx.arc(65,65,55,start,start+a);ctx.closePath();ctx.fillStyle=dc[i];ctx.fill();start+=a;});
+  ctx.beginPath();ctx.arc(65,65,34,0,Math.PI*2);ctx.fillStyle='#fff';ctx.fill();
+  ctx.fillStyle='#0f2d5e';ctx.font='bold 11px Arial';ctx.textAlign='center';
+  ctx.fillText('الرصيد',65,61);
+  const bal=inc-exp;
+  ctx.fillStyle=bal>=0?'#0a7c4e':'#c0392b';ctx.font='bold 10px Arial';
+  ctx.fillText(fmtNum(Math.abs(bal)),65,76);
+  const pct=v=>total?Math.round(v/total*100):0;
+  document.getElementById('donut-legend').innerHTML=`
+    <div class="legend-item"><div><span class="legend-dot" style="background:#0a7c4e"></span>الإيرادات</div><div style="font-weight:700;color:#0a7c4e">${fmtNum(inc)} (${pct(inc)}%)</div></div>
+    <div class="legend-item"><div><span class="legend-dot" style="background:#c0392b"></span>المصروفات</div><div style="font-weight:700;color:#c0392b">${fmtNum(exp)} (${pct(exp)}%)</div></div>`;
+}
+
+// ============================================================
+// TABLE
+// ============================================================
+function renderTable(){
+  const filtered=getFiltered();
+  const total=filtered.length;
+  const pages=Math.max(1,Math.ceil(total/PER_PAGE));
+  if(page>pages) page=pages;
+  const slice=filtered.slice((page-1)*PER_PAGE,page*PER_PAGE);
+  let runBal=0;
+  filtered.slice(0,(page-1)*PER_PAGE).forEach(r=>runBal+=(r.type==='in'?r.amount:-r.amount));
+  const tbody=document.getElementById('tbl-body');
+  if(!tbody) return;
+  if(!slice.length){
+    tbody.innerHTML='<tr><td colspan="5" class="no-data">🔍 لا توجد قيود مطابقة</td></tr>';
+  } else {
+    tbody.innerHTML=slice.map((r,i)=>{
+      runBal+=r.type==='in'?r.amount:-r.amount;
+      const rowBg=r.type==='in'?'#f0fdf4':'#fff5f5';
+      const statusHtml = r.payStatus==='done'?'<span style="background:#d5f5e3;color:#0a7c4e;border-radius:6px;padding:2px 9px;font-size:11px;font-weight:700">✅ تم</span>':
+          r.payStatus==='no'?'<span style="background:#fde8e8;color:#c0392b;border-radius:6px;padding:2px 9px;font-size:11px;font-weight:700">❌ لم يتم</span>':
+          '<span style="background:#fef3c7;color:#b45309;border-radius:6px;padding:2px 9px;font-size:11px;font-weight:700">⏳ جارٍ</span>';
+      return `<tr style="background:${i%2===0?rowBg:'#fff'}">
+        <td style="white-space:nowrap">${fmtDate(r.date)}</td>
+        <td style="font-weight:600;max-width:280px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${r.desc}">${r.desc}</td>
+        <td class="${r.type==='in'?'amount-in':'amount-out'}" style="direction:ltr;text-align:left">${r.type==='in'?'+':'-'}${fmtNum(r.amount)}</td>
+        <td style="text-align:center">${statusHtml}</td>
+        <td><button class="btn-edit" onclick="showEntryDetail(${r.id})">📄 تفاصيل</button></td>
+      </tr>`;
+    }).join('');
+  }
+  const filteredBal=filtered.reduce((s,r)=>s+(r.type==='in'?r.amount:-r.amount),0);
+  const fb=document.getElementById('tbl-footer-balance');
+  if(fb){fb.textContent=(filteredBal>=0?'+':'')+fmtNum(filteredBal)+' ر.ق';fb.style.color=filteredBal>=0?'#0a7c4e':'#c0392b';}
+  const tc=document.getElementById('tbl-count'); if(tc) tc.textContent=toHindi(total)+' قيد';
+  const pi=document.getElementById('page-info');
+  const s2=total?((page-1)*PER_PAGE+1):0;
+  const e2=Math.min(page*PER_PAGE,total);
+  if(pi) pi.textContent=`عرض ${s2} - ${e2} من ${total}`;
+  const pb=document.getElementById('page-btns');
+  if(pb){
+    let pbH=`<button class="pbtn" onclick="changePage(${page-1})" ${page===1?'disabled':''}>‹</button>`;
+    for(let p2=1;p2<=pages;p2++){
+      if(pages<=7||p2===1||p2===pages||Math.abs(p2-page)<=1) pbH+=`<button class="pbtn ${p2===page?'active':''}" onclick="changePage(${p2})">${p2}</button>`;
+      else if(Math.abs(p2-page)===2) pbH+='<span style="padding:0 4px;color:#888">…</span>';
+    }
+    pbH+=`<button class="pbtn" onclick="changePage(${page+1})" ${page===pages?'disabled':''}>›</button>`;
+    pb.innerHTML=pbH;
+  }
+  updateStats();
+  updateFilters();
+}
+
+function showEntryDetail(id){
+  const r=data.find(x=>x.id===id); if(!r) return;
+  const isAdmin = currentUser && currentUser.role==='admin';
+  const statusHtml = r.payStatus==='done'?'<span style="background:#d5f5e3;color:#0a7c4e;border-radius:6px;padding:3px 10px;font-size:12px;font-weight:700">✅ تم الدفع</span>':
+      r.payStatus==='no'?'<span style="background:#fde8e8;color:#c0392b;border-radius:6px;padding:3px 10px;font-size:12px;font-weight:700">❌ لم يتم</span>':
+      '<span style="background:#fef3c7;color:#b45309;border-radius:6px;padding:3px 10px;font-size:12px;font-weight:700">⏳ جارٍ</span>';
+  document.getElementById('detail-content').innerHTML = `
+    <div class="receipt-line"><span class="receipt-line-lbl">رقم القيد</span><span class="receipt-line-val">${r.seqNum||r.id}</span></div>
+    <div class="receipt-line"><span class="receipt-line-lbl">التاريخ</span><span class="receipt-line-val">${fmtDate(r.date)}</span></div>
+    <div class="receipt-line"><span class="receipt-line-lbl">البرنامج</span><span class="receipt-line-val">${getProgName(r.prog)}</span></div>
+    <div class="receipt-line"><span class="receipt-line-lbl">النوع</span><span class="receipt-line-val">${r.type==='in'?'📈 إيراد':'📉 مصروف'}</span></div>
+    <div class="receipt-line"><span class="receipt-line-lbl">الفئة</span><span class="receipt-line-val">${r.cat}</span></div>
+    <div class="receipt-line"><span class="receipt-line-lbl">البيان</span><span class="receipt-line-val">${r.desc}</span></div>
+    <div class="receipt-line"><span class="receipt-line-lbl">رقم المرجع</span><span class="receipt-line-val">${r.ref||'—'}</span></div>
+    <div class="receipt-line"><span class="receipt-line-lbl">المبلغ</span><span class="receipt-line-val" style="color:${r.type==='in'?'#0a7c4e':'#c0392b'}">${fmtNum(r.amount)} ر.ق</span></div>
+    <div class="receipt-line"><span class="receipt-line-lbl">طريقة الدفع</span><span class="receipt-line-val">${r.method}</span></div>
+    <div class="receipt-line"><span class="receipt-line-lbl">الصارف / المستلم</span><span class="receipt-line-val">${r.payer||'—'}</span></div>
+    <div class="receipt-line"><span class="receipt-line-lbl">ملاحظة</span><span class="receipt-line-val">${r.note||'—'}</span></div>
+    <div class="receipt-line"><span class="receipt-line-lbl">حالة الدفع</span>${statusHtml}</div>
+    <div class="receipt-line"><span class="receipt-line-lbl">📎 فاتورة</span><span class="receipt-line-val">${r.invoice?`<button class="btn-inv" onclick="viewInvoice(${r.id})">عرض المرفق</button>`:'لا يوجد'}</span></div>
+    ${isAdmin?`<div class="receipt-line"><span class="receipt-line-lbl">👤 أُدخل بواسطة</span><span class="receipt-line-val" style="color:#6d28d9">${r.enteredBy||'—'}</span></div>`:''}
+    <div class="form-actions" style="margin-top:16px">
+      <button class="btn-submit" onclick="closeOverlay('detail-overlay');openEdit(${r.id})">✏️ تعديل</button>
+      ${isAdmin?`<button class="btn-danger" onclick="closeOverlay('detail-overlay');askDelete(${r.id})">🗑️ حذف</button>`:''}
+    </div>
+  `;
+  openOverlay('detail-overlay');
+}
+
+function changePage(p2){const f=getFiltered();const pages=Math.max(1,Math.ceil(f.length/PER_PAGE));if(p2<1||p2>pages)return;page=p2;renderTable();}
+function sortBy(col){if(sortCol===col)sortDir*=-1;else{sortCol=col;sortDir=-1;}page=1;renderTable();}
+
+// ============================================================
+// FILTER BUTTONS
+// ============================================================
+function updateFilters(){
+  const types=[{k:'all',l:'الكل'},{k:'in',l:'📈 إيرادات'},{k:'out',l:'📉 مصروفات'}];
+  document.getElementById('type-filters').innerHTML=types.map(t=>
+    `<button class="fbtn ${filterType===t.k?'active':''}" onclick="setFilterType('${t.k}')">${t.l}</button>`
+  ).join('');
+  const cats=['all',...new Set(data.map(r=>r.cat))];
+  document.getElementById('cat-filters').innerHTML=cats.map(c=>
+    `<button class="fbtn ${filterCat===c?'active':''}" onclick="setFilterCat('${c}')">${c==='all'?'كل الفئات':c}</button>`
+  ).join('');
+}
+function setFilterType(t){filterType=t;page=1;renderTable();}
+function setFilterCat(c){filterCat=c;page=1;renderTable();}
+function clearFilters(){
+  filterType='all';filterCat='all';page=1;
+  document.getElementById('search-inp').value='';
+  document.getElementById('f-from').value='';
+  document.getElementById('f-to').value='';
+  document.getElementById('prog-filter').value=activeProg;
+  renderTable();
+}
+
+// ============================================================
+// FORM
+// ============================================================
+function setPayStatus(v){
+  document.querySelectorAll('#pay-lbl-done,#pay-lbl-pending,#pay-lbl-no').forEach(el=>el.style.cssText=el.style.cssText.replace(/border-color:[^;]+/,'border-color:#d1d9e6'));
+  const map={done:'#0a7c4e',pending:'#f59e0b',no:'#c0392b'};
+  const lbl=document.getElementById('pay-lbl-'+v);
+  if(lbl) lbl.style.borderColor=map[v];
+  const inp=document.getElementById('pay-'+v);
+  if(inp) inp.checked=true;
+}
+function setType(t){
+  currentType=t;
+  document.getElementById('btn-in').className='type-btn'+(t==='in'?' active-in':'');
+  document.getElementById('btn-out').className='type-btn'+(t==='out'?' active-out':'');
+  const cats=t==='in'?IN_CATS:OUT_CATS;
+  const sel=document.getElementById('f-cat');
+  sel.innerHTML=cats.map(c=>`<option>${c}</option>`).join('');
+}
+
+function openAdd(){
+  editingId=null;
+  document.getElementById('form-title').textContent='➕ إضافة قيد جديد';
+  document.getElementById('f-submit').textContent='حفظ القيد';
+  document.getElementById('f-date').value=today();
+  document.getElementById('f-ref').value='';
+  document.getElementById('f-desc').value='';
+  document.getElementById('f-amount').value='';
+  document.getElementById('f-note').value='';
+  document.getElementById('f-payer').value='';
+  document.getElementById('f-method').value='دفع نقدي';
+  currentAttachment=null;
+  resetAttachUI();
+  setType('in');
+  setPayStatus('done');
+  if(activeProg!=='all') document.getElementById('f-prog').value=activeProg;
+  openOverlay('form-overlay');
+}
+
+function openEdit(id){
+  if(!canEditLedger()){alert('ليس لديك صلاحية تعديل القيود — يمكنك فقط إضافة قيود جديدة');return;}
+  const r=data.find(x=>x.id===id);if(!r)return;
+  editingId=id;
+  document.getElementById('form-title').textContent='✏️ تعديل القيد';
+  document.getElementById('f-submit').textContent='حفظ التعديل';
+  document.getElementById('f-date').value=r.date;
+  document.getElementById('f-ref').value=r.ref||'';
+  document.getElementById('f-desc').value=r.desc;
+  document.getElementById('f-amount').value=r.amount;
+  document.getElementById('f-note').value=r.note||'';
+  document.getElementById('f-method').value=r.method;
+  document.getElementById('f-payer').value=r.payer||'';
+  document.getElementById('f-prog').value=r.prog;
+  currentAttachment=r.invoice||null;
+  if(currentAttachment) showAttachPreview(currentAttachment);
+  else resetAttachUI();
+  setType(r.type);
+  document.getElementById('f-cat').value=r.cat;
+  setPayStatus(r.payStatus||'done');
+  openOverlay('form-overlay');
+}
+
+function submitForm(){
+  const date=document.getElementById('f-date').value;
+  const desc=document.getElementById('f-desc').value.trim();
+  const amount=parseFloat(document.getElementById('f-amount').value);
+  const cat=document.getElementById('f-cat').value;
+  const prog=document.getElementById('f-prog').value;
+  if(!date||!desc||isNaN(amount)||amount<=0||!prog){
+    alert('يرجى ملء جميع الحقول المطلوبة بشكل صحيح');return;
+  }
+  const seqNum=editingId?((data.find(x=>x.id===editingId)||{}).seqNum||nextSeq(prog)):nextSeq(prog);
+  const payStatus=document.querySelector('input[name="pay-status"]:checked');
+  const entry={
+    id:editingId||nextId++, seqNum, date, type:currentType, cat, prog, desc,
+    ref:document.getElementById('f-ref').value.trim(),
+    amount, method:document.getElementById('f-method').value,
+    payer:document.getElementById('f-payer').value.trim(),
+    note:document.getElementById('f-note').value.trim(),
+    invoice:currentAttachment,
+    payStatus:payStatus?payStatus.value:'pending',
+    enteredBy:editingId?((data.find(x=>x.id===editingId)||{}).enteredBy||(currentUser?currentUser.name:'')):(currentUser?currentUser.name:''),
+    createdBy:currentUser?currentUser.name:'',
+  };
+  if(editingId){data=data.map(r=>r.id===editingId?entry:r);editingId=null;}
+  else data.push(entry);
+  currentAttachment=null;
+  closeOverlay('form-overlay');
+  page=1;renderTable();
+  if(curPage==='stats') renderStatsPage();
+}
+
+function askDelete(id){
+  if(!(currentUser&&currentUser.role==='admin')){alert('ليس لديك صلاحية الحذف');return;}
+  deletingId=id;openOverlay('del-overlay');
+}
+function doDelete(){data=data.filter(r=>r.id!==deletingId);deletingId=null;closeOverlay('del-overlay');renderTable();}
+
+// ============================================================
+// ATTACHMENT
+// ============================================================
+function handleFileSelect(inp){if(inp.files&&inp.files[0])readFile(inp.files[0]);}
+function handleDrop(e){e.preventDefault();document.getElementById('attach-zone').classList.remove('drag');if(e.dataTransfer.files[0])readFile(e.dataTransfer.files[0]);}
+function readFile(file){
+  if(file.size>5*1024*1024){alert('حجم الملف يتجاوز 5MB');return;}
+  if(!file.type.match(/image\/*/)&&file.type!=='application/pdf'){alert('الملف غير مدعوم');return;}
+  const r=new FileReader();
+  r.onload=e=>{currentAttachment={name:file.name,size:file.size,type:file.type,dataUrl:e.target.result};showAttachPreview(currentAttachment);};
+  r.readAsDataURL(file);
+}
+function showAttachPreview(att){
+  document.getElementById('attach-zone').style.display='none';
+  const prev=document.getElementById('attach-preview');prev.style.display='flex';
+  document.getElementById('attach-name').textContent=att.name;
+  document.getElementById('attach-size').textContent=formatBytes(att.size);
+  const thumb=document.getElementById('attach-thumb');
+  if(att.type.startsWith('image/')){thumb.innerHTML=`<img src="${att.dataUrl}" style="width:44px;height:44px;object-fit:cover;border-radius:6px;border:1px solid #ddd">`;}
+  else{thumb.innerHTML=`<div class="attach-preview-icon">📄</div>`;}
+}
+function resetAttachUI(){document.getElementById('attach-zone').style.display='';document.getElementById('attach-preview').style.display='none';document.getElementById('f-invoice').value='';}
+function removeAttachment(){currentAttachment=null;resetAttachUI();}
+function formatBytes(b){if(b<1024)return b+' B';if(b<1024*1024)return(b/1024).toFixed(1)+' KB';return(b/(1024*1024)).toFixed(1)+' MB';}
+
+function viewInvoice(id){
+  const r=data.find(x=>x.id===id);if(!r||!r.invoice)return;
+  viewingInvoice=r.invoice;
+  document.getElementById('inv-modal-title').textContent='📎 '+r.invoice.name;
+  const viewer=document.getElementById('inv-viewer');
+  if(r.invoice.type.startsWith('image/')){viewer.innerHTML=`<img src="${r.invoice.dataUrl}" alt="فاتورة">`;}
+  else{viewer.innerHTML=`<iframe src="${r.invoice.dataUrl}" title="PDF"></iframe>`;}
+  document.getElementById('inv-meta').innerHTML=`
+    <div class="inv-meta-item"><strong>اسم الملف:</strong> ${r.invoice.name}</div>
+    <div class="inv-meta-item"><strong>البيان:</strong> ${r.desc}</div>
+    <div class="inv-meta-item"><strong>التاريخ:</strong> ${fmtDate(r.date)}</div>`;
+  openOverlay('inv-overlay');
+}
+function downloadInvoice(){if(!viewingInvoice)return;const a=document.createElement('a');a.href=viewingInvoice.dataUrl;a.download=viewingInvoice.name;a.click();}
+
+// ============================================================
+// REPORT
+// ============================================================
+function generateReport(){
+  const from=document.getElementById('rep-from').value;
+  const to=document.getElementById('rep-to').value;
+  let rows=data;
+  if(from) rows=rows.filter(r=>r.date>=from);
+  if(to) rows=rows.filter(r=>r.date<=to);
+  const totalInc=rows.filter(r=>r.type==='in').reduce((s,r)=>s+r.amount,0);
+  const totalExp=rows.filter(r=>r.type==='out').reduce((s,r)=>s+r.amount,0);
+  let html=`<div style="background:linear-gradient(135deg,#0f2d5e,#1e56a0);color:#fff;border-radius:14px;padding:18px;margin-bottom:14px">
+    <div style="font-weight:800;font-size:15px;margin-bottom:12px">📊 الإحصائية الشاملة</div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center">
+      <div style="background:rgba(255,255,255,.15);border-radius:10px;padding:12px">
+        <div style="font-size:20px;font-weight:800">${fmtNum(totalInc)}</div>
+        <div style="font-size:11px;opacity:.8">إجمالي الإيرادات ر.ق</div>
+      </div>
+      <div style="background:rgba(255,255,255,.15);border-radius:10px;padding:12px">
+        <div style="font-size:20px;font-weight:800;color:#fca5a5">${fmtNum(totalExp)}</div>
+        <div style="font-size:11px;opacity:.8">إجمالي المصروفات ر.ق</div>
+      </div>
+      <div style="background:rgba(255,255,255,.15);border-radius:10px;padding:12px">
+        <div style="font-size:20px;font-weight:800;color:${totalInc-totalExp>=0?'#86efac':'#fca5a5'}">${fmtNum(totalInc-totalExp)}</div>
+        <div style="font-size:11px;opacity:.8">صافي الرصيد ر.ق</div>
+      </div>
+    </div>
+    <div style="margin-top:10px;font-size:12px;opacity:.8;text-align:center">إجمالي القيود: ${rows.length} | البرامج النشطة: ${programs.filter(p=>rows.some(r=>r.prog===p.id)).length}</div>
+  </div>`;
+  programs.forEach(p=>{
+    const pRows=rows.filter(r=>r.prog===p.id);
+    if(!pRows.length) return;
+    const inc=pRows.filter(r=>r.type==='in').reduce((s,r)=>s+r.amount,0);
+    const exp=pRows.filter(r=>r.type==='out').reduce((s,r)=>s+r.amount,0);
+    const bal=inc-exp;
+    html+=`<div class="report-prog-card">
+      <div class="report-prog-title">${p.icon} ${p.name}</div>
+      <div class="report-row">
+        <div class="report-stat"><div class="report-stat-val" style="color:#0a7c4e">${fmtNum(inc)}</div><div class="report-stat-lbl">إجمالي الإيرادات (ر.ق)</div></div>
+        <div class="report-stat"><div class="report-stat-val" style="color:#c0392b">${fmtNum(exp)}</div><div class="report-stat-lbl">إجمالي المصروفات (ر.ق)</div></div>
+        <div class="report-stat"><div class="report-stat-val" style="color:${bal>=0?'#0f2d5e':'#c0392b'}">${fmtNum(bal)}</div><div class="report-stat-lbl">الرصيد (ر.ق)</div></div>
+      </div>
+      <div style="font-size:12px;color:#555;margin-top:8px">
+        <strong>تفصيل المصروفات بالفئة:</strong><br>`;
+    const cats={};
+    pRows.filter(r=>r.type==='out').forEach(r=>cats[r.cat]=(cats[r.cat]||0)+r.amount);
+    const paidCount=pRows.filter(r=>r.payStatus==='done').length;
+    const pendingCount=pRows.filter(r=>r.payStatus==='pending').length;
+    const noPaidCount=pRows.filter(r=>r.payStatus==='no').length;
+    html+=Object.entries(cats).map(([k,v])=>`<span style="display:inline-block;margin:3px 6px 3px 0;background:#f0f4f8;padding:2px 8px;border-radius:5px">${k}: <strong>${fmtNum(v)}</strong> ر.ق</span>`).join('');
+    html+=`</div>
+    <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+      <strong style="font-size:12px;color:#555">حالة الدفع:</strong>
+      <span style="background:#d5f5e3;color:#0a7c4e;border-radius:6px;padding:2px 9px;font-size:11px;font-weight:700">✅ تم: ${paidCount}</span>
+      <span style="background:#fef3c7;color:#b45309;border-radius:6px;padding:2px 9px;font-size:11px;font-weight:700">⏳ جارٍ: ${pendingCount}</span>
+      <span style="background:#fde8e8;color:#c0392b;border-radius:6px;padding:2px 9px;font-size:11px;font-weight:700">❌ لم يتم: ${noPaidCount}</span>
+      <button onclick="exportReportExcel('${p.id}')" style="background:#117a65;color:#fff;border:none;border-radius:6px;padding:4px 11px;cursor:pointer;font-size:11px;font-family:inherit;font-weight:700">📥 Excel</button>
+    </div>
+    </div>`;
+  });
+  if(!html) html='<div style="text-align:center;color:#aaa;padding:30px">لا توجد بيانات في هذه الفترة</div>';
+  document.getElementById('report-content').innerHTML=html;
+}
+
+function printReport(progFilter){
+  progFilter = progFilter || 'all';
+  const from=document.getElementById('rep-from').value;
+  const to=document.getElementById('rep-to').value;
+  let rows=data;
+  if(from) rows=rows.filter(r=>r.date>=from);
+  if(to) rows=rows.filter(r=>r.date<=to);
+  if(progFilter!=='all') rows=rows.filter(r=>r.prog===progFilter);
+  const progsToShow = progFilter==='all' ? programs : programs.filter(p=>p.id===progFilter);
+  const titleProgPart = progFilter==='all' ? 'لكل البرامج' : 'لبرنامج '+getProgName(progFilter);
+  const printDate = new Date().toLocaleDateString('en-GB',{year:'numeric',month:'long',day:'numeric'});
+  let html=`<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><style>
+  *{box-sizing:border-box}
+  body{font-family:'Tajawal',Arial;padding:24px;direction:rtl;font-size:13px;text-align:right}
+  .top-row{display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #0f2d5e;padding-bottom:14px;margin-bottom:16px}
+  .top-right{text-align:right}
+  .org{font-size:18px;font-weight:900;color:#0f2d5e}
+  .org-en{font-size:11px;color:#888}
+  .logo{height:60px;object-fit:contain}
+  h2{color:#0f2d5e;margin-bottom:4px;font-size:17px}
+  .sub{color:#888;font-size:12px;margin-bottom:16px}
+  .prog-card{border:1.5px solid #0f2d5e;border-radius:10px;padding:16px;margin-bottom:16px;page-break-inside:avoid}
+  .prog-title{font-weight:800;font-size:15px;color:#0f2d5e;margin-bottom:10px}
+  .stats-row{display:flex;gap:14px;margin-bottom:14px}
+  .s-box{background:#f8fafc;border:1px solid #e0e7ef;border-radius:8px;padding:10px 14px;text-align:center;flex:1}
+  .s-val{font-size:16px;font-weight:800;direction:ltr}.s-lbl{font-size:11px;color:#888}
+  table{width:100%;border-collapse:collapse;font-size:12px;border:1.5px solid #0f2d5e}
+  th{padding:8px 9px;text-align:right;background:#0f2d5e;color:#fff;border:1px solid #1e56a0}
+  td{padding:7px 9px;border:1px solid #dbe2ea}
+  tr:nth-child(even) td{background:#f8fafc}
+  .footer-total{background:#eef2f7;font-weight:800;color:#0f2d5e}
+  @media print{button{display:none}}
+  </style></head><body>
+  <div class="top-row">
+    <div class="top-right">
+      <div class="org">شركة دروب للخدمات السياحية</div>
+      <div class="org-en">Droob Tourism Services Co.</div>
+    </div>
+    ${orgLogoDataUrl?`<img src="${orgLogoDataUrl}" class="logo">`:''}
+  </div>
+  <h2>تقرير صندوق شركة دروب ${titleProgPart}</h2>
+  <div class="sub">تاريخ الطباعة: ${printDate}${from?` | من: ${from}`:''}${to?` | إلى: ${to}`:''}</div>`;
+  progsToShow.forEach(p=>{
+    const pRows=rows.filter(r=>r.prog===p.id);
+    if(!pRows.length)return;
+    const inc=pRows.filter(r=>r.type==='in').reduce((s,r)=>s+r.amount,0);
+    const exp=pRows.filter(r=>r.type==='out').reduce((s,r)=>s+r.amount,0);
+    html+=`<div class="prog-card"><div class="prog-title">${p.icon} ${p.name}</div>
+    <div class="stats-row">
+      <div class="s-box"><div class="s-val" style="color:#0a7c4e">${fmtNum(inc)} ر.ق</div><div class="s-lbl">الإيرادات</div></div>
+      <div class="s-box"><div class="s-val" style="color:#c0392b">${fmtNum(exp)} ر.ق</div><div class="s-lbl">المصروفات</div></div>
+      <div class="s-box"><div class="s-val" style="color:#0f2d5e">${fmtNum(inc-exp)} ر.ق</div><div class="s-lbl">الرصيد</div></div>
+    </div>
+    <table>
+    <thead><tr>
+    <th>رقم القيد</th><th>التاريخ</th><th>النوع</th><th>الفئة</th><th>البيان</th><th>الصارف</th><th>طريقة الدفع</th><th>المبلغ</th>
+    </tr></thead><tbody>`;
+    pRows.sort((a,b)=>a.date<b.date?-1:1).forEach(r=>{
+      html+=`<tr>
+        <td style="font-family:Arial;font-size:11px">${r.seqNum||r.id}</td>
+        <td>${fmtDate(r.date)}</td>
+        <td style="color:${r.type==='in'?'#0a7c4e':'#c0392b'}">${r.type==='in'?'إيراد':'مصروف'}</td>
+        <td>${r.cat}</td><td>${r.desc}</td><td>${r.payer||'—'}</td><td>${r.method}</td>
+        <td style="color:${r.type==='in'?'#0a7c4e':'#c0392b'};font-weight:700;direction:ltr">${r.type==='in'?'+':'-'}${fmtNum(r.amount)}</td>
+      </tr>`;
+    });
+    html+=`<tr class="footer-total"><td colspan="7" style="text-align:left">الرصيد الصافي</td><td style="direction:ltr">${fmtNum(inc-exp)}</td></tr>`;
+    html+=`</tbody></table></div>`;
+  });
+  if(!rows.length) html+=`<div style="text-align:center;color:#aaa;padding:30px">لا توجد بيانات في هذه الفترة</div>`;
+  html+=`<div style="text-align:center;margin-top:14px"><button onclick="window.print()" style="background:#0f2d5e;color:#fff;border:none;border-radius:8px;padding:10px 24px;cursor:pointer;font-size:14px;font-family:'Tajawal',Arial">🖨️ طباعة</button></div>`;
+  html+=`</body></html>`;
+  const w=window.open('','_blank');w.document.write(html);w.document.close();setTimeout(()=>w.print(),400);
+}
+
+// ============================================================
+// PRINT FULL
+// ============================================================
+function selectPrint(el,mode){
+  document.querySelectorAll('.print-option').forEach(e=>e.classList.remove('selected'));
+  el.classList.add('selected');el.querySelector('input').checked=true;printMode=mode;
+}
+function doPrint(){
+  const title=document.getElementById('print-title').value;
+  const rows=printMode==='filtered'?getFiltered():printMode==='all'?data:[];
+  const inc=data.filter(r=>r.type==='in').reduce((s,r)=>s+r.amount,0);
+  const exp=data.filter(r=>r.type==='out').reduce((s,r)=>s+r.amount,0);
+  let html=`<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8">
+  <title>${title}</title><style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Tajawal',Arial;padding:20px;font-size:12px;direction:rtl;text-align:right}
+  .top-row{display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #0f2d5e;padding-bottom:12px;margin-bottom:14px}
+  .org{font-size:16px;font-weight:900;color:#0f2d5e}
+  .org-en{font-size:10px;color:#888}
+  h2{color:#0f2d5e;margin-bottom:4px}.sub{color:#888;font-size:11px;margin-bottom:14px}
+  .info{display:flex;gap:16px;background:#f8fafc;padding:11px 14px;border-radius:8px;margin-bottom:14px;flex-wrap:wrap}
+  .info-item{text-align:center}.info-lbl{font-size:10px;color:#888}.info-val{font-weight:700;font-size:14px}
+  table{width:100%;border-collapse:collapse;margin-bottom:16px;border:1.5px solid #0f2d5e}
+  th{background:#0f2d5e;color:#fff;padding:8px 9px;text-align:right;font-size:11px;border:1px solid #1e56a0}
+  td{padding:7px 9px;border:1px solid #dbe2ea;font-size:11px}
+  tr:nth-child(even){background:#f9fafb}
+  .in{color:#0a7c4e;font-weight:700}.out{color:#c0392b;font-weight:700}
+  .footer{background:#eef2f7;padding:9px 11px;font-weight:700;border-top:2px solid #0f2d5e;color:#0f2d5e}
+  @media print{button{display:none}}
+  </style></head><body>
+  <div class="top-row">
+    <div>
+      <div class="org">شركة دروب للخدمات السياحية</div>
+      <div class="org-en">Droob Tourism Services Co.</div>
+    </div>
+    ${orgLogoDataUrl?`<img src="${orgLogoDataUrl}" style="height:55px;object-fit:contain">`:''}
+  </div>
+  <h2>${title}</h2><div class="sub">تاريخ الطباعة: ${new Date().toLocaleDateString('en-GB',{year:'numeric',month:'long',day:'numeric'})}</div>`;
+  if(printMode!=='summary'){
+    html+=`<table><thead><tr><th>رقم القيد</th><th>التاريخ</th><th>البرنامج</th><th>النوع</th><th>الفئة</th><th>البيان</th><th>الصارف</th><th>طريقة الدفع</th><th>المبلغ (ر.ق)</th></tr></thead><tbody>`;
+    rows.forEach(r=>{
+      html+=`<tr><td style="font-family:Arial">${r.seqNum||r.id}</td><td>${fmtDate(r.date)}</td><td>${getProgName(r.prog)}</td>
+      <td>${r.type==='in'?'إيراد':'مصروف'}</td><td>${r.cat}</td><td>${r.desc}</td><td>${r.payer||'—'}</td><td>${r.method}</td>
+      <td class="${r.type==='in'?'in':'out'}" style="direction:ltr">${r.type==='in'?'+':'-'}${fmtNum(r.amount)}</td></tr>`;
+    });
+    const filtBal=rows.reduce((s,r)=>s+(r.type==='in'?r.amount:-r.amount),0);
+    html+=`</tbody><tfoot><tr><td colspan="8" class="footer">الرصيد الختامي</td>
+    <td class="footer" style="color:${filtBal>=0?'#0a7c4e':'#c0392b'};direction:ltr">${fmtNum(filtBal)} ر.ق</td></tr></tfoot></table>`;
+  } else {
+    html+=`<div class="info">
+    <div class="info-item"><div class="info-lbl">إجمالي الإيرادات</div><div class="info-val" style="color:#0a7c4e">${fmtNum(inc)} ر.ق</div></div>
+    <div class="info-item"><div class="info-lbl">إجمالي المصروفات</div><div class="info-val" style="color:#c0392b">${fmtNum(exp)} ر.ق</div></div>
+    <div class="info-item"><div class="info-lbl">رصيد الصندوق</div><div class="info-val" style="color:#0f2d5e">${fmtNum(inc-exp)} ر.ق</div></div>
+    <div class="info-item"><div class="info-lbl">عدد القيود</div><div class="info-val">${data.length}</div></div>
+    </div>`;
+  }
+  html+=`</body></html>`;
+  const w=window.open('','_blank');w.document.write(html);w.document.close();setTimeout(()=>w.print(),400);
+  closeOverlay('print-overlay');
+}
+
+function exportToExcel(rows, filename) {
+  // Build Excel-compatible XML with proper encoding
+  let ws = '<Worksheet ss:Name="البيانات"><Table>';
+  const headers = ['رقم القيد','التاريخ','البرنامج','النوع','الفئة','البيان','رقم المرجع','المبلغ','طريقة الدفع','الصارف/المستلم','ملاحظة','حالة الدفع'];
+  ws += '<Row>' + headers.map(h=>`<Cell><Data ss:Type="String">${h}</Data></Cell>`).join('') + '</Row>';
+  rows.forEach(r=>{
+    const payLbl = r.payStatus==='done'?'تم الدفع':r.payStatus==='no'?'لم يتم':'قيد الإجراء';
+    const cells = [
+      r.seqNum||r.id,
+      r.date,
+      getProgName(r.prog),
+      r.type==='in'?'إيراد':'مصروف',
+      r.cat,
+      r.desc,
+      r.ref||'',
+      (r.type==='in'?1:-1)*r.amount,
+      r.method,
+      r.payer||'',
+      r.note||'',
+      payLbl
+    ];
+    ws += '<Row>' + cells.map((v,i)=>`<Cell><Data ss:Type="${i===7?'Number':'String'}">${String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}</Data></Cell>`).join('') + '</Row>';
+  });
+  ws += '</Table></Worksheet>';
+  const xmlStr = `<?xml version="1.0" encoding="UTF-8"?><?mso-application progid="Excel.Sheet"?><Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet">${ws}</Workbook>`;
+  const blob = new Blob(['﻿'+xmlStr], {type:'application/vnd.ms-excel;charset=utf-8'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href=url; a.download=filename+'.xls'; a.click();
+  URL.revokeObjectURL(url);
+}
+
+function exportReportExcel(progId) {
+  const rows = progId==='all' ? data : data.filter(r=>r.prog===progId);
+  const pName = progId==='all' ? 'كل_البرامج' : (programs.find(p=>p.id===progId)||{name:progId}).name;
+  exportToExcel(rows, 'تقرير_'+pName);
+}
+
+function exportReceiptExcel() {
+  // Export receipt log
+  const rows = data.filter(r=>r.type==='in');
+  exportToExcel(rows, 'سندات_القبض');
+}
+
+function doCsvExport(){
+  const rows=printMode==='filtered'?getFiltered():data;
+  let csv='\uFEFF'+'رقم القيد,التاريخ,البرنامج,النوع,الفئة,البيان,رقم المرجع,المبلغ,طريقة الدفع,الصارف/المستلم,ملاحظة\n';
+  rows.forEach(r=>{
+    const amt=(r.type==='in'?1:-1)*r.amount;
+    csv+=`${r.seqNum||r.id},${r.date},${getProgName(r.prog)},${r.type==='in'?'إيراد':'مصروف'},${r.cat},"${r.desc}",${r.ref||''},${amt},${r.method},"${r.payer||''}","${r.note||''}"\n`;
+  });
+  const a=document.createElement('a');
+  a.href='data:text/csv;charset=utf-8,'+encodeURIComponent(csv);
+  a.download='الصندوق_النقدي.csv';a.click();
+  closeOverlay('print-overlay');
+}
+
+// ============================================================
+// PAYMENT VOUCHER (سند صرف) — matches the uploaded image design
+// ============================================================
+function openVoucherModal(){
+  document.getElementById('vou-date').value=today();
+  document.getElementById('vou-recipient').value='';
+  document.getElementById('vou-amount').value='';
+  document.getElementById('vou-being').value='';
+  document.getElementById('vou-ref').value='';
+  if(activeProg!=='all') document.getElementById('vou-prog').value=activeProg;
+  openOverlay('voucher-overlay');
+}
+
+function saveVoucher(){
+  const recipient=document.getElementById('vou-recipient').value.trim();
+  const prog=document.getElementById('vou-prog').value;
+  const amount=parseFloat(document.getElementById('vou-amount').value);
+  const date=document.getElementById('vou-date').value;
+  const method=document.getElementById('vou-method').value;
+  const ref=document.getElementById('vou-ref').value.trim();
+  const being=document.getElementById('vou-being').value.trim();
+  if(!recipient||!prog||isNaN(amount)||amount<=0||!date||!being){alert('يرجى ملء جميع الحقول المطلوبة');return;}
+  voucherSeq++;
+  const vNum=String(voucherSeq).padStart(4,'0');
+  const voucher={id:'V'+Date.now(),num:vNum,recipient,prog,amount,date,method,ref,being,
+    enteredBy:currentUser?currentUser.name:''};
+  vouchers.push(voucher);
+  // Auto-deduct: create a matching ledger entry
+  addLedgerEntry({date,prog,desc:'سند صرف رقم '+vNum+' — '+being,amount,method,payer:recipient,
+    note:'سند صرف #'+vNum, cat:'مصروفات أخرى'});
+  closeOverlay('voucher-overlay');
+  printVoucher(voucher);
+  renderVouchers(); renderTable();
+}
+
+function printVoucher(v){
+  const pName=getProgName(v.prog);
+  const logoHtml=orgLogoDataUrl?`<img src="${orgLogoDataUrl}" class="v-logo">`:'<div style="font-size:50px">🧳</div>';
+  const html=`<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8">
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <style>
+  *{box-sizing:border-box}
+  body{font-family:'Tajawal',Arial;direction:rtl;background:#f0f4f8;margin:0;padding:20px}
+  .voucher{background:#fff;width:100%;max-width:760px;margin:0 auto;padding:28px 34px;position:relative;border:1px solid #e2e8f0}
+  .top-row{display:flex;justify-content:space-between;align-items:flex-start}
+  .v-logo{width:78px;height:78px;object-fit:contain}
+  .org-block{text-align:center;flex:1}
+  .org-name{font-size:26px;font-weight:800;color:#1a1a1a;letter-spacing:1px}
+  .org-sub{font-size:11px;color:#2d7dd2;font-weight:700;margin-top:2px}
+  .doc-title-row{text-align:center;margin:14px 0 4px}
+  .doc-title{font-size:30px;font-weight:800;color:#1a1a1a;letter-spacing:6px}
+  .doc-title-en{font-size:13px;letter-spacing:3px;color:#333;font-weight:700;margin-top:2px}
+  .doc-num-wrap{text-align:center;margin:6px 0 16px}
+  .doc-num{font-size:24px;font-weight:800;color:#2d7dd2;border-bottom:3px double #1a1a1a;padding-bottom:4px;display:inline-block;min-width:90px}
+  .hsr-box{position:absolute;top:24px;left:34px;display:flex;gap:6px;align-items:center;font-size:12px;font-weight:700}
+  .hsr-cell{border:1px solid #999;background:#f3ead9;width:78px;height:24px;display:inline-block}
+  .date-row{display:flex;justify-content:space-between;margin:10px 0 18px;font-size:14px;font-weight:700}
+  .field-row{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1.5px dotted #999;font-size:15px}
+  .field-en{font-weight:700;min-width:140px}
+  .field-val{flex:1;text-align:center;font-weight:700;color:#1a1a1a;padding:0 10px}
+  .field-ar{font-weight:700;min-width:150px;text-align:left}
+  .amount-line{font-size:20px;font-weight:800;color:#1a1a1a}
+  .sign-row{display:flex;justify-content:space-between;margin-top:46px;padding:0 10px}
+  .sign-block{text-align:center;width:220px}
+  .sign-en{font-weight:700;font-size:15px;margin-bottom:2px}
+  .sign-ar{font-weight:700;font-size:15px}
+  .sign-line{border-top:1.5px solid #999;margin-top:34px}
+  .bottom-bar{height:14px;background:#2d7dd2;margin:24px -34px -28px}
+  @media print{body{background:#fff;padding:0}.voucher{border:none;max-width:100%}button{display:none}}
+  </style></head><body>
+  <div class="voucher">
+    <div class="top-row">
+      <div class="org-block">
+        <div class="org-name">${orgName}</div>
+        <div class="org-sub">Droob Tourism Services Co.</div>
+      </div>
+      ${logoHtml}
+    </div>
+    <div class="doc-title-row">
+      <div class="doc-title">سند صرف</div>
+      <div class="doc-title-en">PAYMENT VOUCHER</div>
+    </div>
+    <div class="doc-num-wrap"><span class="doc-num">${v.num}</span></div>
+    <div class="date-row">
+      <span>الموافق: &nbsp; ${fmtDate(v.date)} م</span>
+      <span>التاريخ:</span>
+    </div>
+    <div class="field-row"><span class="field-en">Pay To Mrs :</span><span class="field-val">${v.recipient}</span><span class="field-ar">إصرفوا للسيد /السادة :</span></div>
+    <div class="field-row"><span class="field-en">Amount :</span><span class="field-val amount-line">${fmtNum(v.amount)} ر.ق</span><span class="field-ar">مبلغ وقدره :</span></div>
+    <div class="field-row"><span class="field-en">Bank :</span><span class="field-val">${v.method}${v.ref?' — '+v.ref:''}</span><span class="field-ar">نقداً / شيك رقم :</span></div>
+    <div class="field-row"><span class="field-en">Being :</span><span class="field-val">${v.being}</span><span class="field-ar">وذلك مقابل :</span></div>
+    <div style="margin-top:8px;font-size:12px;color:#666">البرنامج: ${pName}</div>
+    <div class="sign-row">
+      <div class="sign-block"><div class="sign-en">Receiver</div><div class="sign-ar">المستلم</div><div class="sign-line"></div></div>
+      <div class="sign-block"><div class="sign-en">Accountant</div><div class="sign-ar">المحاسب</div><div class="sign-line"></div></div>
+    </div>
+    <div class="bottom-bar"></div>
+  </div>
+  <div style="text-align:center;margin-top:14px"><button onclick="window.print()" style="background:#2d7dd2;color:#fff;border:none;border-radius:8px;padding:10px 24px;cursor:pointer;font-size:14px;font-family:'Tajawal',Arial">🖨️ طباعة</button></div>
+  </body></html>`;
+  const w=window.open('','_blank');
+  w.document.write(html);
+  w.document.close();
+}
+
+function renderVouchers(){
+  const pf=document.getElementById('vou-filter-prog');
+  const q=(document.getElementById('vou-search').value||'').toLowerCase();
+  const visible=vouchers.filter(v=>userCanSeeProgram(v.prog) && (pf.value==='all'||v.prog===pf.value) && (!q||v.recipient.toLowerCase().includes(q)));
+  document.getElementById('vou-count').textContent=visible.length+' سند';
+  const tbody=document.getElementById('vou-body');
+  if(!visible.length){tbody.innerHTML='<tr><td colspan="8" class="no-data">لا توجد سندات</td></tr>';return;}
+  tbody.innerHTML=visible.slice().reverse().map(v=>`
+    <tr>
+      <td><span class="id-tag">${v.num}</span></td>
+      <td>${fmtDate(v.date)}</td>
+      <td><span class="badge badge-prog">${getProgName(v.prog)}</span></td>
+      <td style="font-weight:600">${v.recipient}</td>
+      <td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${v.being}">${v.being}</td>
+      <td class="amount-out">${fmtNum(v.amount)}</td>
+      <td>${v.method}</td>
+      <td><button class="btn-edit" onclick='printVoucher(${JSON.stringify(v).replace(/'/g,"&#39;")})'>🖨️ طباعة</button></td>
+    </tr>`).join('');
+}
+
+// ============================================================
+// CUSTODY (صرف عهدة)
+// ============================================================
+let settleInvoices=[];
+let settlingCustodyId=null;
+
+function openCustodyModal(){
+  document.getElementById('cus-date').value=today();
+  document.getElementById('cus-recipient').value='';
+  document.getElementById('cus-amount').value='';
+  document.getElementById('cus-reason').value='';
+  if(activeProg!=='all') document.getElementById('cus-prog').value=activeProg;
+  openOverlay('custody-overlay');
+}
+
+function saveCustody(){
+  const recipient=document.getElementById('cus-recipient').value.trim();
+  const prog=document.getElementById('cus-prog').value;
+  const amount=parseFloat(document.getElementById('cus-amount').value);
+  const date=document.getElementById('cus-date').value;
+  const reason=document.getElementById('cus-reason').value.trim();
+  if(!recipient||!prog||isNaN(amount)||amount<=0||!date||!reason){alert('يرجى ملء جميع الحقول المطلوبة');return;}
+  custodySeq++;
+  const cNum='CU-'+String(custodySeq).padStart(4,'0');
+  const custody={id:'C'+Date.now(),num:cNum,recipient,prog,amount,date,reason,
+    status:'open', // open | closed
+    invoices:[], returnDate:null,
+    enteredBy:currentUser?currentUser.name:''};
+  custodies.push(custody);
+  addLedgerEntry({date,prog,desc:'صرف عهدة رقم '+cNum+' — '+reason,amount,method:'نقداً',payer:recipient,
+    note:'عهدة #'+cNum, cat:'سلف ممنوحة'});
+  closeOverlay('custody-overlay');
+  renderCustody(); renderTable();
+}
+
+function renderCustody(){
+  const pf=document.getElementById('cus-filter-prog');
+  const visible=custodies.filter(c=>userCanSeeProgram(c.prog) && (pf.value==='all'||c.prog===pf.value) && (custodyStatusFilter==='all'||c.status===custodyStatusFilter));
+  document.getElementById('cus-count').textContent=visible.length+' عهدة';
+  const openCustodies=custodies.filter(c=>userCanSeeProgram(c.prog)&&c.status==='open');
+  document.getElementById('cus-open-count').textContent=openCustodies.length;
+  document.getElementById('cus-closed-count').textContent=custodies.filter(c=>userCanSeeProgram(c.prog)&&c.status==='closed').length;
+  document.getElementById('cus-open-amount').textContent=fmtNum(openCustodies.reduce((s,c)=>{
+    const settled=(c.invoices||[]).reduce((ss,i)=>ss+i.amount,0);
+    return s+(c.amount-settled);
+  },0));
+  const tbody=document.getElementById('cus-body');
+  if(!visible.length){tbody.innerHTML='<tr><td colspan="8" class="no-data">لا توجد عهد</td></tr>';return;}
+  tbody.innerHTML=visible.slice().reverse().map(c=>{
+    const settled=(c.invoices||[]).reduce((s,i)=>s+i.amount,0);
+    const remaining=c.amount-settled;
+    const statusHtml=c.status==='open'
+      ?`<span style="background:#fef3c7;color:#b45309;border-radius:6px;padding:2px 9px;font-size:11px;font-weight:700">🕓 في ذمة المستلم</span>`
+      :`<span style="background:#d5f5e3;color:#0a7c4e;border-radius:6px;padding:2px 9px;font-size:11px;font-weight:700">✅ تم الإرجاع</span>`;
+    return `<tr>
+      <td><span class="id-tag">${c.num}</span></td>
+      <td style="font-weight:600">${c.recipient}</td>
+      <td><span class="badge badge-prog">${getProgName(c.prog)}</span></td>
+      <td class="amount-out">${fmtNum(c.amount)}${remaining!==c.amount?` <span style="color:#888;font-size:10px">(متبقي ${fmtNum(remaining)})</span>`:''}</td>
+      <td style="max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${c.reason}">${c.reason}</td>
+      <td>${fmtDate(c.date)}</td>
+      <td>${statusHtml}</td>
+      <td>${c.status==='open'?`<button class="btn-edit" onclick="openSettle('${c.id}')">🧮 تسوية</button>`:'—'}</td>
+    </tr>`;
+  }).join('');
+}
+let custodyStatusFilter='all';
+function buildCustodyFilters(){
+  const f=document.getElementById('cus-status-filters');
+  const opts=[{k:'all',l:'الكل'},{k:'open',l:'🕓 في الذمة'},{k:'closed',l:'✅ مُرجَعة'}];
+  f.innerHTML=opts.map(o=>`<button class="fbtn ${custodyStatusFilter===o.k?'active':''}" onclick="custodyStatusFilter='${o.k}';buildCustodyFilters();renderCustody()">${o.l}</button>`).join('');
+}
+
+function openSettle(custodyId){
+  settlingCustodyId=custodyId;
+  const c=custodies.find(x=>x.id===custodyId); if(!c) return;
+  settleInvoices=(c.invoices||[]).slice();
+  document.getElementById('settle-inv-desc').value='';
+  document.getElementById('settle-inv-amount').value='';
+  renderSettleUI();
+  openOverlay('settle-overlay');
+}
+function renderSettleUI(){
+  const c=custodies.find(x=>x.id===settlingCustodyId); if(!c) return;
+  document.getElementById('settle-info').innerHTML=`
+    <div><strong>المستلم:</strong> ${c.recipient} — <strong>مبلغ العهدة:</strong> ${fmtNum(c.amount)} ر.ق</div>
+    <div style="margin-top:4px"><strong>سبب الصرف:</strong> ${c.reason}</div>`;
+  const settled=settleInvoices.reduce((s,i)=>s+i.amount,0);
+  const remaining=c.amount-settled;
+  document.getElementById('settle-invoices').innerHTML = settleInvoices.length
+    ? settleInvoices.map((inv,idx)=>`<div class="receipt-line"><span>${inv.desc}</span><span style="font-weight:700">${fmtNum(inv.amount)} ر.ق <button onclick="removeSettleInvoice(${idx})" style="border:none;background:none;color:#c0392b;cursor:pointer;margin-right:6px">✕</button></span></div>`).join('')
+    : '<div style="color:#aaa;font-size:12px;text-align:center;padding:8px">لا توجد فواتير مضافة بعد</div>';
+  document.getElementById('settle-remaining').textContent=fmtNum(remaining)+' ر.ق';
+}
+function addSettleInvoice(){
+  const desc=document.getElementById('settle-inv-desc').value.trim();
+  const amount=parseFloat(document.getElementById('settle-inv-amount').value);
+  if(!desc||isNaN(amount)||amount<=0){alert('يرجى إدخال وصف ومبلغ صحيح للفاتورة');return;}
+  settleInvoices.push({desc,amount});
+  document.getElementById('settle-inv-desc').value='';
+  document.getElementById('settle-inv-amount').value='';
+  renderSettleUI();
+}
+function removeSettleInvoice(idx){ settleInvoices.splice(idx,1); renderSettleUI(); }
+function closeCustody(){
+  const c=custodies.find(x=>x.id===settlingCustodyId); if(!c) return;
+  c.invoices=settleInvoices.slice();
+  c.status='closed';
+  c.returnDate=today();
+  closeOverlay('settle-overlay');
+  renderCustody(); renderTable();
+}
+
+// ============================================================
+// REWARDS (صرف مكافآت)
+// ============================================================
+function openRewardModal(){
+  document.getElementById('rew-date').value=today();
+  document.getElementById('rew-name').value='';
+  document.getElementById('rew-title').value='';
+  document.getElementById('rew-amount').value='';
+  document.getElementById('rew-reason').value='';
+  if(activeProg!=='all') document.getElementById('rew-prog').value=activeProg;
+  openOverlay('reward-overlay');
+}
+
+function saveReward(){
+  const name=document.getElementById('rew-name').value.trim();
+  const title=document.getElementById('rew-title').value.trim();
+  const amount=parseFloat(document.getElementById('rew-amount').value);
+  const date=document.getElementById('rew-date').value;
+  const prog=document.getElementById('rew-prog').value;
+  const method=document.getElementById('rew-method').value;
+  const reason=document.getElementById('rew-reason').value.trim();
+  if(!name||isNaN(amount)||amount<=0||!date||!prog||!reason){alert('يرجى ملء جميع الحقول المطلوبة');return;}
+  rewardSeq++;
+  const rNum='RW-'+String(rewardSeq).padStart(4,'0');
+  const reward={id:'R'+Date.now(),num:rNum,name,title,amount,date,prog,method,reason,
+    status:'pending', // pending | done
+    enteredBy:currentUser?currentUser.name:''};
+  rewards.push(reward);
+  addLedgerEntry({date,prog,desc:'سند صرف مكافأة رقم '+rNum+' — '+reason,amount,method,payer:name,
+    note:'مكافأة #'+rNum, cat:'مكافآت'});
+  closeOverlay('reward-overlay');
+  printVoucher({num:rNum,recipient:name,prog,amount,date,method,ref:'',being:'مكافأة: '+reason});
+  renderRewards(); renderTable();
+}
+let rewardStatusFilter='all';
+function buildRewardFilters(){
+  const f=document.getElementById('rew-status-filters');
+  const opts=[{k:'all',l:'الكل'},{k:'pending',l:'⏳ قيد الإنجاز'},{k:'done',l:'✅ تم الاستلام'}];
+  f.innerHTML=opts.map(o=>`<button class="fbtn ${rewardStatusFilter===o.k?'active':''}" onclick="rewardStatusFilter='${o.k}';buildRewardFilters();renderRewards()">${o.l}</button>`).join('');
+}
+function renderRewards(){
+  const pf=document.getElementById('rew-filter-prog');
+  const visible=rewards.filter(r=>userCanSeeProgram(r.prog) && (pf.value==='all'||r.prog===pf.value) && (rewardStatusFilter==='all'||r.status===rewardStatusFilter));
+  document.getElementById('rew-count').textContent=visible.length+' مكافأة';
+  document.getElementById('rew-pending-count').textContent=rewards.filter(r=>userCanSeeProgram(r.prog)&&r.status==='pending').length;
+  document.getElementById('rew-done-count').textContent=rewards.filter(r=>userCanSeeProgram(r.prog)&&r.status==='done').length;
+  const tbody=document.getElementById('rew-body');
+  if(!visible.length){tbody.innerHTML='<tr><td colspan="8" class="no-data">لا توجد مكافآت</td></tr>';return;}
+  tbody.innerHTML=visible.slice().reverse().map(r=>{
+    const statusHtml=r.status==='done'
+      ?`<span style="background:#d5f5e3;color:#0a7c4e;border-radius:6px;padding:2px 9px;font-size:11px;font-weight:700">✅ تم الاستلام</span>`
+      :`<span style="background:#fef3c7;color:#b45309;border-radius:6px;padding:2px 9px;font-size:11px;font-weight:700">⏳ قيد الإنجاز</span>`;
+    return `<tr>
+      <td><span class="id-tag">${r.num}</span></td>
+      <td style="font-weight:600">${r.name}</td>
+      <td><span class="badge badge-prog">${getProgName(r.prog)}</span></td>
+      <td class="amount-out">${fmtNum(r.amount)}</td>
+      <td style="max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${r.reason}">${r.reason}</td>
+      <td>${fmtDate(r.date)}</td>
+      <td>${statusHtml}</td>
+      <td>${r.status==='pending'?`<button class="btn-edit" onclick="markRewardReceived('${r.id}')">✅ تأكيد الاستلام</button>`:`<button class="btn-edit" onclick='printRewardAck2(${JSON.stringify(r).replace(/'/g,"&#39;")})'>📝 طباعة الإقرار</button>`}</td>
+    </tr>`;
+  }).join('');
+}
+function markRewardReceived(id){
+  const r=rewards.find(x=>x.id===id); if(!r) return;
+  r.status='done';
+  renderRewards();
+  printRewardAck2(r);
+}
+function printRewardAck2(r){
+  const pName=getProgName(r.prog);
+  const logoHtml=orgLogoDataUrl?`<img src="${orgLogoDataUrl}" style="height:60px;object-fit:contain">`:'<div style="font-size:42px">🏅</div>';
+  const html=`<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8">
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <style>
+  @page{size:A5 landscape;margin:10mm}
+  *{box-sizing:border-box}
+  body{font-family:'Tajawal',Arial;direction:rtl;margin:0;padding:14px}
+  .doc{border:1.5px solid #ddd;padding:18px 22px;max-width:680px;margin:0 auto}
+  .top-row{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #0f2d5e;padding-bottom:10px;margin-bottom:12px}
+  .org{font-size:15px;font-weight:800;color:#0f2d5e}
+  .doc-title{font-size:17px;font-weight:800;color:#0f2d5e;text-align:center}
+  .doc-num{font-size:11px;color:#888;text-align:center}
+  .amount-box{background:linear-gradient(135deg,#0a7c4e,#27ae60);color:#fff;border-radius:9px;padding:10px 14px;text-align:center;margin:10px 0;font-size:17px;font-weight:800}
+  .body-text{font-size:12px;line-height:1.9;background:#f8fafc;border-radius:8px;padding:10px 13px;border-right:4px solid #0a7c4e;margin:10px 0}
+  .signs{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px;padding-top:10px;border-top:1.5px solid #e0e7ef}
+  .sign-box{text-align:center}.sign-line{border-top:1.5px solid #999;height:30px;margin-bottom:4px}.sign-lbl{font-size:10px;color:#666}
+  @media print{button{display:none}}
+  </style></head><body>
+  <div class="doc">
+    <div class="top-row">${logoHtml}<div><div class="doc-title">إقرار استلام مكافأة</div><div class="doc-num">رقم: ${r.num}</div></div><div class="org">${orgName}</div></div>
+    <div class="body-text">
+      أنا الموقع أدناه <strong>${r.name}</strong>${r.title?' — '+r.title:''} أُقرّ باستلامي مبلغ المكافأة أدناه بالكامل وذلك عن: <strong>${r.reason}</strong><br>
+      ضمن <strong>${pName}</strong> — بتاريخ <strong>${fmtDate(r.date)}</strong> — طريقة الاستلام: <strong>${r.method}</strong>
+    </div>
+    <div class="amount-box">المبلغ: ${fmtNum(r.amount)} ر.ق — ${amountInWords(r.amount)}</div>
+    <div class="signs">
+      <div class="sign-box"><div class="sign-line"></div><div class="sign-lbl">توقيع المستلم<br>${r.name}</div></div>
+      <div class="sign-box"><div class="sign-line"></div><div class="sign-lbl">توقيع المسؤول<br>${currentUser?currentUser.name:''}</div></div>
+    </div>
+  </div>
+  <div style="text-align:center;margin-top:10px"><button onclick="window.print()" style="background:#0a7c4e;color:#fff;border:none;border-radius:8px;padding:8px 20px;cursor:pointer;font-family:'Tajawal',Arial">🖨️ طباعة</button></div>
+  </body></html>`;
+  const w=window.open('','_blank'); w.document.write(html); w.document.close();
+}
+
+// ============================================================
+// FIXED ASSETS (أصول ثابتة)
+// ============================================================
+function openAssetModal(){
+  document.getElementById('ast-date').value=today();
+  document.getElementById('ast-name').value='';
+  document.getElementById('ast-qty').value='1';
+  document.getElementById('ast-recipient').value='';
+  if(activeProg!=='all') document.getElementById('ast-prog').value=activeProg;
+  openOverlay('asset-overlay');
+}
+function saveAsset(){
+  const name=document.getElementById('ast-name').value.trim();
+  const qty=parseInt(document.getElementById('ast-qty').value);
+  const prog=document.getElementById('ast-prog').value;
+  const date=document.getElementById('ast-date').value;
+  const recipient=document.getElementById('ast-recipient').value.trim();
+  if(!name||!qty||qty<1||!prog||!date||!recipient){alert('يرجى ملء جميع الحقول المطلوبة');return;}
+  const asset={id:'A'+Date.now(),name,qty,prog,date,recipient,status:'out',returnNote:'',returnDate:null,
+    enteredBy:currentUser?currentUser.name:''};
+  assets.push(asset);
+  closeOverlay('asset-overlay');
+  renderAssets();
+}
+let assetStatusFilter='all';
+function buildAssetFilters(){
+  const f=document.getElementById('ast-status-filters');
+  const opts=[{k:'all',l:'الكل'},{k:'out',l:'📤 خارج المخزن'},{k:'closed',l:'✅ تم إغلاقها'},{k:'damaged',l:'⚠️ تالفة'},{k:'lost',l:'❌ ضائعة'}];
+  f.innerHTML=opts.map(o=>`<button class="fbtn ${assetStatusFilter===o.k?'active':''}" onclick="assetStatusFilter='${o.k}';buildAssetFilters();renderAssets()">${o.l}</button>`).join('');
+}
+function renderAssets(){
+  const pf=document.getElementById('ast-filter-prog');
+  const visible=assets.filter(a=>userCanSeeProgram(a.prog) && (pf.value==='all'||a.prog===pf.value) && (assetStatusFilter==='all'||a.status===assetStatusFilter));
+  const all=assets.filter(a=>userCanSeeProgram(a.prog));
+  document.getElementById('ast-count').textContent=visible.length+' سجل';
+  document.getElementById('ast-out-count').textContent=all.filter(a=>a.status==='out').length;
+  document.getElementById('ast-closed-count').textContent=all.filter(a=>a.status==='closed').length;
+  document.getElementById('ast-damaged-count').textContent=all.filter(a=>a.status==='damaged'||a.status==='lost').length;
+  document.getElementById('ast-total-count').textContent=all.length;
+  const tbody=document.getElementById('ast-body');
+  if(!visible.length){tbody.innerHTML='<tr><td colspan="7" class="no-data">لا توجد أصول مسجلة</td></tr>';return;}
+  const statusMap={
+    out:{txt:'📤 خارج المخزن',bg:'#dbeafe',col:'#1d4ed8'},
+    closed:{txt:'✅ تم الإغلاق',bg:'#d5f5e3',col:'#0a7c4e'},
+    damaged:{txt:'⚠️ تالف',bg:'#fef3c7',col:'#b45309'},
+    lost:{txt:'❌ ضائع',bg:'#fde8e8',col:'#c0392b'},
+  };
+  tbody.innerHTML=visible.slice().reverse().map(a=>{
+    const sm=statusMap[a.status];
+    return `<tr>
+      <td style="font-weight:600">${a.name}</td>
+      <td>${a.qty}</td>
+      <td><span class="badge badge-prog">${getProgName(a.prog)}</span></td>
+      <td>${a.recipient}</td>
+      <td>${fmtDate(a.date)}</td>
+      <td><span style="background:${sm.bg};color:${sm.col};border-radius:6px;padding:2px 9px;font-size:11px;font-weight:700">${sm.txt}</span></td>
+      <td>${a.status==='out'?`<button class="btn-edit" onclick="openAssetReturn('${a.id}')">↩️ إرجاع / تصفية</button>`:'—'}</td>
+    </tr>`;
+  }).join('');
+}
+let returningAssetId=null;
+function openAssetReturn(id){
+  returningAssetId=id;
+  const a=assets.find(x=>x.id===id); if(!a) return;
+  document.getElementById('asset-return-info').innerHTML=`<strong>${a.name}</strong> (العدد: ${a.qty}) — المستلم: ${a.recipient} — البرنامج: ${getProgName(a.prog)}`;
+  document.getElementById('ast-return-status').value='closed';
+  document.getElementById('ast-return-note').value='';
+  openOverlay('asset-return-overlay');
+}
+function closeAsset(){
+  const a=assets.find(x=>x.id===returningAssetId); if(!a) return;
+  a.status=document.getElementById('ast-return-status').value;
+  a.returnNote=document.getElementById('ast-return-note').value.trim();
+  a.returnDate=today();
+  closeOverlay('asset-return-overlay');
+  renderAssets();
+}
+
+// ============================================================
+// TASKS (مهام تحت المتابعة)
+// ============================================================
+function openTaskModal(){
+  document.getElementById('task-name').value='';
+  document.getElementById('task-start').value=today();
+  document.getElementById('task-due').value='';
+  openOverlay('task-overlay');
+}
+function saveTask(){
+  const name=document.getElementById('task-name').value.trim();
+  const start=document.getElementById('task-start').value;
+  const due=document.getElementById('task-due').value;
+  const prog=document.getElementById('task-prog').value;
+  if(!name||!start||!due){alert('يرجى ملء جميع الحقول المطلوبة');return;}
+  tasks.push({id:'T'+Date.now(),name,start,due,prog:prog||null,status:'progress',
+    enteredBy:currentUser?currentUser.name:''});
+  closeOverlay('task-overlay');
+  renderTasks(); refreshBell();
+}
+let taskStatusFilter='all';
+function buildTaskFilters(){
+  const f=document.getElementById('task-status-filters');
+  const opts=[{k:'all',l:'الكل'},{k:'progress',l:'🔵 قيد الإنجاز'},{k:'soon',l:'🔜 قربت على الاستحقاق'},{k:'late',l:'⏰ متأخرة'},{k:'done',l:'✅ أُنجزت'}];
+  f.innerHTML=opts.map(o=>`<button class="fbtn ${taskStatusFilter===o.k?'active':''}" onclick="taskStatusFilter='${o.k}';buildTaskFilters();renderTasks()">${o.l}</button>`).join('');
+}
+function renderTasks(){
+  const visible=tasks.filter(t=>!t.prog||userCanSeeProgram(t.prog));
+  const filtered=visible.filter(t=>{
+    if(taskStatusFilter==='all') return true;
+    if(taskStatusFilter==='done') return t.status==='done';
+    if(t.status==='done') return false;
+    return taskUrgency(t)===taskStatusFilter;
+  });
+  const box=document.getElementById('task-cards');
+  if(!filtered.length){box.innerHTML='<div class="no-access" style="grid-column:1/-1"><div class="icon">🗂️</div>لا توجد مهام مطابقة</div>';return;}
+  const tagMap={
+    late:{txt:'⏰ متأخرة',bg:'#fde8e8',col:'#c0392b'},
+    soon:{txt:'🔜 قربت على الاستحقاق',bg:'#fef3c7',col:'#b45309'},
+    progress:{txt:'🔵 قيد الإنجاز',bg:'#dbeafe',col:'#1d4ed8'},
+    done:{txt:'✅ أُنجزت',bg:'#d5f5e3',col:'#0a7c4e'},
+  };
+  box.innerHTML=filtered.slice().sort((a,b)=>a.due<b.due?-1:1).map(t=>{
+    const u = t.status==='done'?'done':taskUrgency(t);
+    const tag=tagMap[u];
+    return `<div style="background:#fff;border-radius:14px;padding:16px;box-shadow:0 2px 8px #0001;border-right:4px solid ${tag.col}">
+      <div style="font-weight:700;font-size:14px;color:#1a2a45;margin-bottom:8px">${t.name}</div>
+      ${t.prog?`<div style="font-size:11px;color:#888;margin-bottom:6px">${getProgName(t.prog)}</div>`:''}
+      <div style="font-size:12px;color:#666;margin-bottom:4px">📅 البدء: ${fmtDate(t.start)}</div>
+      <div style="font-size:12px;color:#666;margin-bottom:10px">⏳ الاستحقاق المتوقع: ${fmtDate(t.due)}</div>
+      <span class="tag-pill" style="background:${tag.bg};color:${tag.col}">${tag.txt}</span>
+      <div style="margin-top:10px;display:flex;gap:6px">
+        ${t.status!=='done'?`<button class="btn-edit" onclick="markTaskDone('${t.id}')">✅ تحديد كمنجزة</button>`:''}
+      </div>
+    </div>`;
+  }).join('');
+}
+function markTaskDone(id){
+  const t=tasks.find(x=>x.id===id); if(!t) return;
+  t.status='done';
+  renderTasks(); refreshBell();
+}
+
+// ============================================================
+// OVERLAYS
+// ============================================================
+function openOverlay(id){
+  document.getElementById(id).classList.add('open');
+  if(id==='admin-overlay') renderUsersAdmin();
+  if(id==='report-overlay') generateReport();
+  if(id==='voucher-overlay'){ populateAllProgramSelects(); }
+  if(id==='custody-overlay'){ populateAllProgramSelects(); }
+  if(id==='reward-overlay'){ populateAllProgramSelects(); }
+  if(id==='asset-overlay'){ populateAllProgramSelects(); }
+  if(id==='task-overlay'){ populateAllProgramSelects(); }
+}
+function closeOverlay(id){document.getElementById(id).classList.remove('open');}
+
+function showProgStats(){
+  const panel = document.getElementById('prog-stats-panel');
+  const content = document.getElementById('prog-stats-content');
+  panel.style.display = '';
+  let html = '';
+  visiblePrograms().forEach(p=>{
+    const pRows = data.filter(r=>r.prog===p.id);
+    if(!pRows.length){html+=`<div style="border:1.5px solid #e5e7eb;border-radius:12px;padding:16px;background:#fafbff"><div style="font-weight:700;color:#0f2d5e">${p.icon} ${p.name}</div><div style="color:#aaa;font-size:12px;margin-top:8px">لا توجد قيود بعد</div></div>`;return;}
+    const inc=pRows.filter(r=>r.type==='in').reduce((s,r)=>s+r.amount,0);
+    const exp=pRows.filter(r=>r.type==='out').reduce((s,r)=>s+r.amount,0);
+    const bal=inc-exp;
+    const paidC=pRows.filter(r=>r.payStatus==='done').length;
+    const pendC=pRows.filter(r=>r.payStatus==='pending').length;
+    const noC=pRows.filter(r=>r.payStatus==='no').length;
+    const pct=inc+exp>0?Math.round(inc/(inc+exp)*100):0;
+    html+=`<div style="border:1.5px solid #e0e7ef;border-radius:12px;padding:16px;background:#fff;box-shadow:0 1px 6px #0001">
+      <div style="font-weight:800;color:#0f2d5e;font-size:14px;margin-bottom:12px">${p.icon} ${p.name}</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px">
+        <div style="background:#d5f5e3;border-radius:8px;padding:8px 10px;text-align:center">
+          <div style="font-size:14px;font-weight:800;color:#0a7c4e">${fmtNum(inc)}</div>
+          <div style="font-size:10px;color:#0a7c4e">إيرادات ر.ق</div>
+        </div>
+        <div style="background:#fde8e8;border-radius:8px;padding:8px 10px;text-align:center">
+          <div style="font-size:14px;font-weight:800;color:#c0392b">${fmtNum(exp)}</div>
+          <div style="font-size:10px;color:#c0392b">مصروفات ر.ق</div>
+        </div>
+      </div>
+      <div style="background:${bal>=0?'#e8f0fb':'#fde8e8'};border-radius:8px;padding:8px 10px;text-align:center;margin-bottom:10px">
+        <div style="font-size:16px;font-weight:800;color:${bal>=0?'#0f2d5e':'#c0392b'}">${fmtNum(bal)}</div>
+        <div style="font-size:10px;color:#666">الرصيد الصافي ر.ق</div>
+      </div>
+      <div style="height:6px;background:#f0f4f8;border-radius:99px;overflow:hidden;margin-bottom:8px">
+        <div style="height:100%;width:${pct}%;background:#0a7c4e;border-radius:99px"></div>
+      </div>
+      <div style="font-size:11px;color:#666;margin-bottom:8px">نسبة الإيرادات: ${pct}%</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <span style="background:#d5f5e3;color:#0a7c4e;border-radius:5px;padding:2px 7px;font-size:10px;font-weight:700">✅${paidC}</span>
+        <span style="background:#fef3c7;color:#b45309;border-radius:5px;padding:2px 7px;font-size:10px;font-weight:700">⏳${pendC}</span>
+        <span style="background:#fde8e8;color:#c0392b;border-radius:5px;padding:2px 7px;font-size:10px;font-weight:700">❌${noC}</span>
+        <span style="background:#f0f4f8;color:#555;border-radius:5px;padding:2px 7px;font-size:10px">📋 ${pRows.length} قيد</span>
+      </div>
+      <div style="margin-top:8px">
+        <button onclick="exportReportExcel('${p.id}')" style="width:100%;background:#117a65;color:#fff;border:none;border-radius:7px;padding:6px;cursor:pointer;font-size:11px;font-family:inherit;font-weight:700">📥 تصدير Excel</button>
+      </div>
+    </div>`;
+  });
+  content.innerHTML = html || '<div style="color:#aaa;text-align:center;padding:30px">لا توجد بيانات</div>';
+  panel.scrollIntoView({behavior:'smooth'});
+}
+function closeFormOv(e){if(e.target.id==='form-overlay')closeOverlay('form-overlay');}
+
+// ============================================================
+// INIT
+// ============================================================
+programs.forEach(p=>{seqCounters[p.id]=0;});
+globalSeqCounter = 0;
+buildCustodyFilters();
+buildRewardFilters();
+buildAssetFilters();
+buildTaskFilters();
+document.addEventListener('click', function(e){
+  const bp=document.getElementById('bell-panel');
+  const bb=e.target.closest('.bell-btn');
+  if(bp && bp.classList.contains('show') && !bp.contains(e.target) && !bb){
+    bp.classList.remove('show');
+  }
+});
+</script>
+</body>
+</html>
